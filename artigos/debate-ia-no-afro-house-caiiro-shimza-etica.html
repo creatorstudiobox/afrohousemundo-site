@@ -29,24 +29,57 @@
   --dark-2: #181512;
   --border: #e5e1d6;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; line-height: 1.6; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; line-height: 1.6; overflow-x: hidden; }
 a { color: inherit; }
+section[id], div[id] { scroll-margin-top: 76px; }
 
-/* SLEEK SINGLE STICKY HEADER (NO LOOSE MENU CLUTTER) */
-.top-strip { background: rgba(255,255,255,.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 12px 20px; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 14px rgba(0,0,0,.05); }
-.top-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-.logo-link { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.logo-link img { height: 40px; width: 40px; border-radius: 9px; object-fit: cover; }
+/* SLEEK SINGLE STICKY HEADER (DESKTOP + ULTRA-SLIM MOBILE APP BAR) */
+.top-strip { background: rgba(255,255,255,.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 12px 20px; position: sticky; top: 0; z-index: 60; box-shadow: 0 2px 14px rgba(0,0,0,.05); }
+.top-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.logo-link { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+.logo-link img { height: 38px; width: 38px; border-radius: 9px; object-fit: cover; }
 .logo-word { font-family: Georgia, serif; font-size: 22px; font-weight: 900; letter-spacing: -0.02em; }
 .logo-word span { color: var(--gold); }
-.search-box input { padding: 9px 16px; border: 1px solid #d6d3c8; border-radius: 999px; font-size: 13px; width: 240px; background: #faf9f5; outline: none; }
+.search-box { flex: 0 1 260px; }
+.search-box input { width: 100%; padding: 9px 16px; border: 1px solid #d6d3c8; border-radius: 999px; font-size: 14px; background: #faf9f5; outline: none; }
 .search-box input:focus { border-color: var(--gold); background: #fff; }
-.inpage-nav { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-.inpage-nav a { text-decoration: none; font-size: 12px; font-weight: 800; padding: 8px 13px; border-radius: 999px; background: #f4f2eb; color: #111; border: 1px solid var(--border); transition: .15s; }
+.inpage-nav { display: flex; gap: 6px; align-items: center; }
+.inpage-nav a { text-decoration: none; font-size: 12px; font-weight: 800; padding: 8px 13px; border-radius: 999px; background: #f4f2eb; color: #111; border: 1px solid var(--border); transition: .15s; white-space: nowrap; }
 .inpage-nav a:hover { background: #111; color: var(--amber); border-color: #111; }
 .inpage-nav a.gold { background: var(--amber); color: #111; border-color: var(--amber); }
+.mob-actions { display: none; align-items: center; gap: 8px; }
+.mob-icon-btn { width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--border); background: #faf9f5; font-size: 15px; display: grid; place-items: center; cursor: pointer; }
+.mob-cta { text-decoration: none; font-size: 12px; font-weight: 900; padding: 8px 13px; border-radius: 999px; background: var(--amber); color: #111; white-space: nowrap; }
+.mob-search-drawer { display: none; max-width: 1200px; margin: 10px auto 0; }
+.mob-search-drawer.open { display: block; }
+.mob-search-drawer input { width: 100%; padding: 11px 16px; border: 1px solid var(--gold); border-radius: 999px; font-size: 16px; background: #fff; outline: none; }
+
+/* MOBILE FLOATING APP DOCK (THUMB-REACHABLE NAVIGATION) */
+.mobile-dock { display: none; }
+@media (max-width: 768px) {
+  .top-strip { padding: 10px 14px; }
+  .logo-link img { height: 34px; width: 34px; }
+  .logo-word { font-size: 19px; }
+  .search-box, .inpage-nav { display: none; }
+  .mob-actions { display: flex; }
+  .mobile-dock {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    position: fixed; left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom));
+    z-index: 80; background: rgba(14,12,10,.95); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(197,143,54,.38); border-radius: 18px; padding: 6px 4px;
+    box-shadow: 0 12px 32px rgba(0,0,0,.35);
+  }
+  .mobile-dock a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    text-decoration: none; color: #e7e5e4; font-size: 10px; font-weight: 800; padding: 6px 2px;
+    border-radius: 12px; min-height: 44px;
+  }
+  .mobile-dock a .ic { font-size: 16px; line-height: 1; }
+  .mobile-dock a:active, .mobile-dock a.dock-hl { color: var(--amber); background: rgba(245,158,11,.12); }
+  footer { padding-bottom: 100px !important; }
+}
 
 /* INFINITE SCROLL SENTINEL & FEED ANIMATION */
 @keyframes cardFadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
@@ -175,10 +208,76 @@ footer a:hover { color: var(--amber); }
 .insight-box ul { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 14.5px; color: #e5e7eb; }
 .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
 @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+
+/* COMPREHENSIVE MOBILE UX/UI POLISH (<= 768px) */
+@media (max-width: 768px) {
+  .ticker { padding: 7px 14px; font-size: 11px; }
+  .ticker-inner { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; gap: 14px; }
+  .ticker-inner::-webkit-scrollbar { display: none; }
+  .wrap { margin: 16px auto 40px; padding: 0 14px; }
+  .hero-grid { gap: 14px; margin-bottom: 20px; }
+  .hero-main { min-height: 360px; border-radius: 14px; }
+  .hero-txt { padding: 20px 18px; }
+  .hero-badge { font-size: 10px; margin-bottom: 8px; }
+  .hero-txt h1 { font-size: 25px; line-height: 1.15; margin-bottom: 8px; }
+  .hero-txt p { font-size: 13.5px; line-height: 1.45; }
+  .hero-side { gap: 10px; }
+  .side-card { grid-template-columns: 82px 1fr; gap: 12px; padding: 10px; border-radius: 12px; }
+  .side-card img { width: 82px; height: 82px; border-radius: 8px; }
+  .side-card h3 { font-size: 14.5px; line-height: 1.25; }
+
+  .mission-split { padding: 20px 16px; gap: 16px; border-radius: 14px; margin-bottom: 22px; }
+  .mission-split h2 { font-size: 21px; }
+  .mission-split p { font-size: 13.5px; margin-bottom: 12px; }
+  .editorial-pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .editorial-pills::-webkit-scrollbar { display: none; }
+  .editorial-pills a { flex-shrink: 0; padding: 9px 13px; }
+  .spotify-embed { height: 152px !important; }
+
+  .embed-hub { padding: 18px 14px; border-radius: 14px; margin: 0 0 24px !important; }
+  .embed-head h2 { font-size: 21px; line-height: 1.2; }
+  .direct-cards { grid-template-columns: 1fr; gap: 9px; margin-bottom: 14px !important; }
+  .dcard { padding: 13px 15px; border-radius: 12px; }
+  .embed-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .etab { padding: 11px 10px; font-size: 12px; text-align: center; border-radius: 10px; min-height: 44px; }
+  .embed-frame { height: 500px; border-radius: 10px; }
+
+  .sec-banner { font-size: 11.5px; letter-spacing: .1em; padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; }
+  .filter-strip {
+    flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start;
+    padding: 2px 2px 8px; margin: 0 -14px 12px; padding-left: 14px; padding-right: 14px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity;
+  }
+  .filter-strip::-webkit-scrollbar { display: none; }
+  .cat-btn { flex-shrink: 0; padding: 9px 15px; font-size: 12px; min-height: 38px; scroll-snap-align: start; }
+  .feed-status-bar { font-size: 11.5px; margin-bottom: 12px; }
+  .mag-grid { gap: 14px; }
+  .art-card { border-radius: 12px; }
+  .art-thumb { aspect-ratio: 16/10; }
+  .art-body { padding: 14px; }
+  .art-body h2 { font-size: 17px; }
+  .art-body p { font-size: 13px; margin-bottom: 10px; }
+  .load-more-btn { width: 100%; padding: 14px 20px; font-size: 13.5px; min-height: 48px; }
+
+  .news-bar { padding: 28px 14px; margin-top: 28px; }
+  .news-inner h3 { font-size: 18px; }
+  .news-inner p { font-size: 13.5px; }
+
+  .article-wrap { margin: 14px auto 40px; padding: 0 12px; }
+  .article-paper { padding: 20px 16px; border-radius: 14px; }
+  .article-paper h1 { font-size: 26px; line-height: 1.18; }
+  .art-lead { font-size: 16px; }
+  .art-hero { max-height: 250px; margin-bottom: 18px; }
+  .art-content h2 { font-size: 21px; margin: 22px 0 10px; }
+  .art-content p { font-size: 16px; line-height: 1.7; }
+  .pull-quote { font-size: 19px; padding: 14px 6px; margin: 20px 0; }
+  .share-btn { padding: 8px 14px; font-size: 12px; }
+}
 </style>
 </head>
 <body>
   
+  <div id="top"></div>
   <header class="top-strip">
     <div class="top-inner">
       <a class="logo-link" href="../index.html">
@@ -194,6 +293,13 @@ footer a:hover { color: var(--amber); }
         <a href="../index.html#envios">📝 Envios &amp; Contato</a>
         <a class="gold" href="../index.html#newsletter">✉️ Newsletter</a>
       </nav>
+      <div class="mob-actions">
+        <button class="mob-icon-btn" type="button" aria-label="Buscar" onclick="toggleMobSearch()">🔍</button>
+        <a class="mob-cta" href="../index.html#envios">📝 Enviar</a>
+      </div>
+    </div>
+    <div class="mob-search-drawer" id="mob-search-drawer">
+      <input type="search" id="mob-site-search" placeholder="Buscar artistas, matérias, dados..." />
     </div>
   </header>
   <div class="ticker">
@@ -307,5 +413,24 @@ footer a:hover { color: var(--amber); }
       <span>Editorial Independente • Conteúdo comercial sempre identificado como Partner/Publi.</span>
     </div>
   </footer>
+  
+  <nav class="mobile-dock" aria-label="Menu inferior mobile">
+    <a href="../index.html#top"><span class="ic">🏠</span>Início</a>
+    <a href="../index.html#feed"><span class="ic">📰</span>Feed</a>
+    <a href="../index.html#playlist"><span class="ic">🎧</span>Playlist</a>
+    <a href="../index.html#envios"><span class="ic">📝</span>Envios</a>
+    <a class="dock-hl" href="../index.html#newsletter"><span class="ic">✉️</span>News</a>
+  </nav>
+  <script>
+    function toggleMobSearch() {
+      const d = document.getElementById('mob-search-drawer');
+      if (!d) return;
+      d.classList.toggle('open');
+      if (d.classList.contains('open')) {
+        const inp = document.getElementById('mob-site-search');
+        if (inp) inp.focus();
+      }
+    }
+  </script>
 </body>
 </html>

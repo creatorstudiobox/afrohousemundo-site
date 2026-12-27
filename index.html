@@ -25,24 +25,57 @@
   --dark-2: #181512;
   --border: #e5e1d6;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; line-height: 1.6; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; line-height: 1.6; overflow-x: hidden; }
 a { color: inherit; }
+section[id], div[id] { scroll-margin-top: 76px; }
 
-/* SLEEK SINGLE STICKY HEADER (NO LOOSE MENU CLUTTER) */
-.top-strip { background: rgba(255,255,255,.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 12px 20px; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 14px rgba(0,0,0,.05); }
-.top-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-.logo-link { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.logo-link img { height: 40px; width: 40px; border-radius: 9px; object-fit: cover; }
+/* SLEEK SINGLE STICKY HEADER (DESKTOP + ULTRA-SLIM MOBILE APP BAR) */
+.top-strip { background: rgba(255,255,255,.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 12px 20px; position: sticky; top: 0; z-index: 60; box-shadow: 0 2px 14px rgba(0,0,0,.05); }
+.top-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.logo-link { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+.logo-link img { height: 38px; width: 38px; border-radius: 9px; object-fit: cover; }
 .logo-word { font-family: Georgia, serif; font-size: 22px; font-weight: 900; letter-spacing: -0.02em; }
 .logo-word span { color: var(--gold); }
-.search-box input { padding: 9px 16px; border: 1px solid #d6d3c8; border-radius: 999px; font-size: 13px; width: 240px; background: #faf9f5; outline: none; }
+.search-box { flex: 0 1 260px; }
+.search-box input { width: 100%; padding: 9px 16px; border: 1px solid #d6d3c8; border-radius: 999px; font-size: 14px; background: #faf9f5; outline: none; }
 .search-box input:focus { border-color: var(--gold); background: #fff; }
-.inpage-nav { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-.inpage-nav a { text-decoration: none; font-size: 12px; font-weight: 800; padding: 8px 13px; border-radius: 999px; background: #f4f2eb; color: #111; border: 1px solid var(--border); transition: .15s; }
+.inpage-nav { display: flex; gap: 6px; align-items: center; }
+.inpage-nav a { text-decoration: none; font-size: 12px; font-weight: 800; padding: 8px 13px; border-radius: 999px; background: #f4f2eb; color: #111; border: 1px solid var(--border); transition: .15s; white-space: nowrap; }
 .inpage-nav a:hover { background: #111; color: var(--amber); border-color: #111; }
 .inpage-nav a.gold { background: var(--amber); color: #111; border-color: var(--amber); }
+.mob-actions { display: none; align-items: center; gap: 8px; }
+.mob-icon-btn { width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--border); background: #faf9f5; font-size: 15px; display: grid; place-items: center; cursor: pointer; }
+.mob-cta { text-decoration: none; font-size: 12px; font-weight: 900; padding: 8px 13px; border-radius: 999px; background: var(--amber); color: #111; white-space: nowrap; }
+.mob-search-drawer { display: none; max-width: 1200px; margin: 10px auto 0; }
+.mob-search-drawer.open { display: block; }
+.mob-search-drawer input { width: 100%; padding: 11px 16px; border: 1px solid var(--gold); border-radius: 999px; font-size: 16px; background: #fff; outline: none; }
+
+/* MOBILE FLOATING APP DOCK (THUMB-REACHABLE NAVIGATION) */
+.mobile-dock { display: none; }
+@media (max-width: 768px) {
+  .top-strip { padding: 10px 14px; }
+  .logo-link img { height: 34px; width: 34px; }
+  .logo-word { font-size: 19px; }
+  .search-box, .inpage-nav { display: none; }
+  .mob-actions { display: flex; }
+  .mobile-dock {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    position: fixed; left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom));
+    z-index: 80; background: rgba(14,12,10,.95); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(197,143,54,.38); border-radius: 18px; padding: 6px 4px;
+    box-shadow: 0 12px 32px rgba(0,0,0,.35);
+  }
+  .mobile-dock a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    text-decoration: none; color: #e7e5e4; font-size: 10px; font-weight: 800; padding: 6px 2px;
+    border-radius: 12px; min-height: 44px;
+  }
+  .mobile-dock a .ic { font-size: 16px; line-height: 1; }
+  .mobile-dock a:active, .mobile-dock a.dock-hl { color: var(--amber); background: rgba(245,158,11,.12); }
+  footer { padding-bottom: 100px !important; }
+}
 
 /* INFINITE SCROLL SENTINEL & FEED ANIMATION */
 @keyframes cardFadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
@@ -171,10 +204,76 @@ footer a:hover { color: var(--amber); }
 .insight-box ul { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 14.5px; color: #e5e7eb; }
 .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
 @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+
+/* COMPREHENSIVE MOBILE UX/UI POLISH (<= 768px) */
+@media (max-width: 768px) {
+  .ticker { padding: 7px 14px; font-size: 11px; }
+  .ticker-inner { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; gap: 14px; }
+  .ticker-inner::-webkit-scrollbar { display: none; }
+  .wrap { margin: 16px auto 40px; padding: 0 14px; }
+  .hero-grid { gap: 14px; margin-bottom: 20px; }
+  .hero-main { min-height: 360px; border-radius: 14px; }
+  .hero-txt { padding: 20px 18px; }
+  .hero-badge { font-size: 10px; margin-bottom: 8px; }
+  .hero-txt h1 { font-size: 25px; line-height: 1.15; margin-bottom: 8px; }
+  .hero-txt p { font-size: 13.5px; line-height: 1.45; }
+  .hero-side { gap: 10px; }
+  .side-card { grid-template-columns: 82px 1fr; gap: 12px; padding: 10px; border-radius: 12px; }
+  .side-card img { width: 82px; height: 82px; border-radius: 8px; }
+  .side-card h3 { font-size: 14.5px; line-height: 1.25; }
+
+  .mission-split { padding: 20px 16px; gap: 16px; border-radius: 14px; margin-bottom: 22px; }
+  .mission-split h2 { font-size: 21px; }
+  .mission-split p { font-size: 13.5px; margin-bottom: 12px; }
+  .editorial-pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .editorial-pills::-webkit-scrollbar { display: none; }
+  .editorial-pills a { flex-shrink: 0; padding: 9px 13px; }
+  .spotify-embed { height: 152px !important; }
+
+  .embed-hub { padding: 18px 14px; border-radius: 14px; margin: 0 0 24px !important; }
+  .embed-head h2 { font-size: 21px; line-height: 1.2; }
+  .direct-cards { grid-template-columns: 1fr; gap: 9px; margin-bottom: 14px !important; }
+  .dcard { padding: 13px 15px; border-radius: 12px; }
+  .embed-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .etab { padding: 11px 10px; font-size: 12px; text-align: center; border-radius: 10px; min-height: 44px; }
+  .embed-frame { height: 500px; border-radius: 10px; }
+
+  .sec-banner { font-size: 11.5px; letter-spacing: .1em; padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; }
+  .filter-strip {
+    flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start;
+    padding: 2px 2px 8px; margin: 0 -14px 12px; padding-left: 14px; padding-right: 14px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity;
+  }
+  .filter-strip::-webkit-scrollbar { display: none; }
+  .cat-btn { flex-shrink: 0; padding: 9px 15px; font-size: 12px; min-height: 38px; scroll-snap-align: start; }
+  .feed-status-bar { font-size: 11.5px; margin-bottom: 12px; }
+  .mag-grid { gap: 14px; }
+  .art-card { border-radius: 12px; }
+  .art-thumb { aspect-ratio: 16/10; }
+  .art-body { padding: 14px; }
+  .art-body h2 { font-size: 17px; }
+  .art-body p { font-size: 13px; margin-bottom: 10px; }
+  .load-more-btn { width: 100%; padding: 14px 20px; font-size: 13.5px; min-height: 48px; }
+
+  .news-bar { padding: 28px 14px; margin-top: 28px; }
+  .news-inner h3 { font-size: 18px; }
+  .news-inner p { font-size: 13.5px; }
+
+  .article-wrap { margin: 14px auto 40px; padding: 0 12px; }
+  .article-paper { padding: 20px 16px; border-radius: 14px; }
+  .article-paper h1 { font-size: 26px; line-height: 1.18; }
+  .art-lead { font-size: 16px; }
+  .art-hero { max-height: 250px; margin-bottom: 18px; }
+  .art-content h2 { font-size: 21px; margin: 22px 0 10px; }
+  .art-content p { font-size: 16px; line-height: 1.7; }
+  .pull-quote { font-size: 19px; padding: 14px 6px; margin: 20px 0; }
+  .share-btn { padding: 8px 14px; font-size: 12px; }
+}
 </style>
 </head>
 <body>
   
+  <div id="top"></div>
   <header class="top-strip">
     <div class="top-inner">
       <a class="logo-link" href="index.html">
@@ -190,6 +289,13 @@ footer a:hover { color: var(--amber); }
         <a href="index.html#envios">📝 Envios &amp; Contato</a>
         <a class="gold" href="index.html#newsletter">✉️ Newsletter</a>
       </nav>
+      <div class="mob-actions">
+        <button class="mob-icon-btn" type="button" aria-label="Buscar" onclick="toggleMobSearch()">🔍</button>
+        <a class="mob-cta" href="index.html#envios">📝 Enviar</a>
+      </div>
+    </div>
+    <div class="mob-search-drawer" id="mob-search-drawer">
+      <input type="search" id="mob-site-search" placeholder="Buscar artistas, matérias, dados..." />
     </div>
   </header>
   <div class="ticker">
@@ -248,7 +354,7 @@ footer a:hover { color: var(--amber); }
         </div>
       </div>
       <div>
-        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/4KtSXxHf8Vhma3XwNJyQXT?utm_source=generator&theme=0" width="100%" height="232" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Playlist Afro House - Essencial"></iframe>
+        <iframe class="spotify-embed" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/4KtSXxHf8Vhma3XwNJyQXT?utm_source=generator&theme=0" width="100%" height="232" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Playlist Afro House - Essencial"></iframe>
       </div>
     </section>
 
@@ -267,10 +373,13 @@ footer a:hover { color: var(--amber); }
         <a class="dcard" style="background:#111;color:#f59e0b;border:1px solid rgba(245,158,11,.4);" href="partners.html">💼 Mini Media Kit &amp; Parcerias →<span style="color:#e5e7eb;">Pré-qualificação + 25% OFF Founding Partner</span></a>
       </div>
       <div class="embed-tabs">
-        <button class="etab active" onclick="switchEmbed('https://kit-de-lancamento.fillout.com/t/8NHz7W7Xjqus', this)">📝 Enviar Lançamento (Grátis — Fillout)</button>
-        <button class="etab" onclick="switchEmbed('https://quero-divulgar-meu-evento.zite.so/', this)">🎟️ Divulgar Evento (Zite)</button>
+        <button class="etab active" onclick="switchEmbed('https://kit-de-lancamento.fillout.com/t/8NHz7W7Xjqus', this)">📝 Enviar Lançamento</button>
+        <button class="etab" onclick="switchEmbed('https://quero-divulgar-meu-evento.zite.so/', this)">🎟️ Divulgar Evento</button>
       </div>
       <iframe id="home-embed-frame" class="embed-frame" src="https://kit-de-lancamento.fillout.com/t/8NHz7W7Xjqus" loading="lazy" title="Formulário AfroHouseMundo"></iframe>
+      <div style="text-align:right;margin-top:8px;">
+        <a id="embed-ext-link" href="https://kit-de-lancamento.fillout.com/t/8NHz7W7Xjqus" target="_blank" style="font-size:12px;font-weight:800;color:var(--green);text-decoration:none;">Abrir formulário em tela cheia ↗</a>
+      </div>
     </section>
 
     <!-- 4. INFINITE SCROLL EDITORIAL & RADAR FEED (FILTERED RIGHT INSIDE THE LANDING PAGE) -->
@@ -399,6 +508,25 @@ footer a:hover { color: var(--amber); }
       <span>Editorial Independente • Conteúdo comercial sempre identificado como Partner/Publi.</span>
     </div>
   </footer>
+  
+  <nav class="mobile-dock" aria-label="Menu inferior mobile">
+    <a href="index.html#top"><span class="ic">🏠</span>Início</a>
+    <a href="index.html#feed"><span class="ic">📰</span>Feed</a>
+    <a href="index.html#playlist"><span class="ic">🎧</span>Playlist</a>
+    <a href="index.html#envios"><span class="ic">📝</span>Envios</a>
+    <a class="dock-hl" href="index.html#newsletter"><span class="ic">✉️</span>News</a>
+  </nav>
+  <script>
+    function toggleMobSearch() {
+      const d = document.getElementById('mob-search-drawer');
+      if (!d) return;
+      d.classList.toggle('open');
+      if (d.classList.contains('open')) {
+        const inp = document.getElementById('mob-site-search');
+        if (inp) inp.focus();
+      }
+    }
+  </script>
   <script>
     const FEED_ITEMS = [{"type": "article", "title": "O que é Afro House? História, raízes na África do Sul e DNA musical", "excerpt": "Entenda como o Afro House nasceu nas pistas de Joanesburgo, Soweto e Durban nos anos 80 e 90 e conquistou o planeta.", "category": "HISTÓRIA", "accent": "#ea580c", "img": "assets/img/o-que-e-afro-house-historia-raizes-africa-do-sul.jpg", "alt": "Oskido, um dos pioneiros do Afro House na África do Sul", "url": "artigos/o-que-e-afro-house-historia-raizes-africa-do-sul.html", "external": false, "meta_right": "6 min leitura →"}, {"type": "article", "title": "Black Coffee: de Durban ao Grammy e ao Madison Square Garden", "excerpt": "A trajetória de Nkosinathi Maphumulo e como o álbum Subconsciously abriu as portas das arenas globais para o Afro House.", "category": "ARTISTAS", "accent": "#c58f36", "img": "assets/img/black-coffee-durban-grammy-madison-square-garden.jpg", "alt": "Black Coffee, DJ e produtor sul-africano vencedor do Grammy", "url": "artigos/black-coffee-durban-grammy-madison-square-garden.html", "external": false, "meta_right": "5 min leitura →"}, {"type": "article", "title": "Os números reais do boom do Afro House em 2026 (IMS, Splice e Chartmetric)", "excerpt": "Mercado eletrônico em US$ 15,1 bilhões e alta de +778% em samples de Afro House: os dados auditados que explicam a virada.", "category": "INDÚSTRIA", "accent": "#dc2626", "img": "assets/img/mercado-afro-house-2026-ims-splice-dados-reais.jpg", "alt": "Coletivo Keinemusik, referência do Afro House em Berlim", "url": "artigos/mercado-afro-house-2026-ims-splice-dados-reais.html", "external": false, "meta_right": "6 min leitura →"}, {"type": "article", "title": "Como a Alemanha ultrapassou os EUA e Berlim virou epicentro do Afro House", "excerpt": "O paralelo entre Berlim nos anos 2020 e o Detroit Techno nos anos 90 — e o papel do coletivo Keinemusik nessa virada.", "category": "CENA GLOBAL", "accent": "#0284c7", "img": "assets/img/alemanha-berlim-maior-mercado-afro-house-keinemusik.jpg", "alt": "Rampa, integrante do coletivo Keinemusik em Berlim", "url": "artigos/alemanha-berlim-maior-mercado-afro-house-keinemusik.html", "external": false, "meta_right": "5 min leitura →"}, {"type": "article", "title": "A história de 'Osama': como Zakes Bantwini & Kasango criaram um hino geracional", "excerpt": "4x Platina na África do Sul e presença fixa nas pistas do mundo inteiro: por que 'Osama' redefiniu o impacto emocional do Afro House.", "category": "MÚSICA", "accent": "#d97706", "img": "assets/img/zakes-bantwini-kasango-osama-hino-afro-house.jpg", "alt": "Capa do single Osama de Zakes Bantwini e Kasango", "url": "artigos/zakes-bantwini-kasango-osama-hino-afro-house.html", "external": false, "meta_right": "4 min leitura →"}, {"type": "article", "title": "Tomorrowland 2026 e o primeiro line-up 100% Afro House no palco Melodia", "excerpt": "O significado histórico da curadoria dedicada ao Afro House no palco Melodia e o que isso sinaliza para os festivais globais.", "category": "FESTIVAIS", "accent": "#ea580c", "img": "assets/img/tomorrowland-2026-palco-melodia-afro-house.jpg", "alt": "Themba, DJ e produtor sul-africano de Afro House", "url": "artigos/tomorrowland-2026-palco-melodia-afro-house.html", "external": false, "meta_right": "4 min leitura →"}, {"type": "article", "title": "Istambul, Tel Aviv e Dubai: o maior polo de Afro House fora de NY e LA", "excerpt": "Por que o eixo Oriente Médio–Mediterrâneo se tornou decisivo para turnês, beach clubs e novos produtores do gênero.", "category": "CENA GLOBAL", "accent": "#0f766e", "img": "assets/img/istambul-tel-aviv-dubai-novo-polo-afro-house.jpg", "alt": "Francis Mercier, DJ e produtor internacional de Afro House", "url": "artigos/istambul-tel-aviv-dubai-novo-polo-afro-house.html", "external": false, "meta_right": "5 min leitura →"}, {"type": "article", "title": "Inteligência Artificial no Afro House: o debate levantado por Caiiro e Shimza", "excerpt": "Entre o uso criativo de vocais gerados por IA e a denúncia de artistas falsos que copiam trechos de Instagram.", "category": "INDÚSTRIA", "accent": "#7c3aed", "img": "assets/img/debate-ia-no-afro-house-caiiro-shimza-etica.jpg", "alt": "Caiiro, produtor sul-africano de Afro House", "url": "artigos/debate-ia-no-afro-house-caiiro-shimza-etica.html", "external": false, "meta_right": "5 min leitura →"}, {"type": "article", "title": "Amapiano vs Afro House: entenda as diferenças de BPM, baixo e percussão", "excerpt": "Os dois gigantes sul-africanos dividem raízes e pistas, mas têm estruturas rítmicas distintas. Saiba como diferenciá-los.", "category": "EDUCACIONAL", "accent": "#16a34a", "img": "assets/img/amapiano-vs-afro-house-diferencas-bpm-groove.jpg", "alt": "Kabza De Small, um dos maiores nomes do Amapiano", "url": "artigos/amapiano-vs-afro-house-diferencas-bpm-groove.html", "external": false, "meta_right": "5 min leitura →"}, {"type": "article", "title": "5 pilares do Afro House global que todo fã e DJ precisa acompanhar em 2026", "excerpt": "De Black Coffee e Keinemusik a Zakes Bantwini, Caiiro e Shimza: o mapa essencial para entender o som atual.", "category": "CHART ROOM", "accent": "#c58f36", "img": "assets/img/5-pilares-afro-house-global-para-acompanhar-2026.jpg", "alt": "Shimza, DJ, produtor e fundador da Kunye Records", "url": "artigos/5-pilares-afro-house-global-para-acompanhar-2026.html", "external": false, "meta_right": "5 min leitura →"}, {"type": "article", "title": "As melhores faixas de Afro House para salvar no seu próximo set", "excerpt": "Seleção curada a partir do Beatport, Traxsource e clássicos modernos que funcionam do warm-up ao peak time.", "category": "PLAYLISTS", "accent": "#ea580c", "img": "assets/img/melhores-faixas-afro-house-para-tocar-no-set.jpg", "alt": "Capa do single Drive de Black Coffee e David Guetta", "url": "artigos/melhores-faixas-afro-house-para-tocar-no-set.html", "external": false, "meta_right": "4 min leitura →"}, {"type": "article", "title": "Da Capo, Enoo Napa e Culoe De Song: a força do Afro Tech sul-africano", "excerpt": "Mais sombrio, percussivo e futurista: conheça a escola Afro Tech que hipnotiza pistas de clubes pelo mundo.", "category": "ARTISTAS", "accent": "#b45309", "img": "assets/img/da-capo-enoo-napa-culoe-de-song-afro-tech.jpg", "alt": "Da Capo, produtor sul-africano referência no Afro Tech", "url": "artigos/da-capo-enoo-napa-culoe-de-song-afro-tech.html", "external": false, "meta_right": "5 min leitura →"}, {"type": "article", "title": "Afro House no Brasil: a conexão rítmica natural com a diáspora africana", "excerpt": "De São Paulo e Rio à Bahia e Minas Gerais: por que o público e os produtores brasileiros abraçaram o Afro House.", "category": "CENA GLOBAL", "accent": "#16a34a", "img": "assets/img/afro-house-no-brasil-conexao-diaspora-cenas.jpg", "alt": "Hugel, DJ e produtor com forte conexão com a cena latina e brasileira", "url": "artigos/afro-house-no-brasil-conexao-diaspora-cenas.html", "external": false, "meta_right": "5 min leitura →"}, {"type": "article", "title": "Guia prático: como lançar sua track de Afro House no Beatport, Traxsource e Spotify", "excerpt": "Metadados, janela de DJ seeding (T-24 a T+4), pitch editorial e erros que derrubam lançamentos independentes.", "category": "GROWTH", "accent": "#0284c7", "img": "assets/img/como-lancar-musica-afro-house-beatport-traxsource-spotify.jpg", "alt": "Enoo Napa, produtor sul-africano de Afro House e Afro Tech", "url": "artigos/como-lancar-musica-afro-house-beatport-traxsource-spotify.html", "external": false, "meta_right": "6 min leitura →"}, {"type": "article", "title": "Osunlade e a Yoruba Records: a ponte espiritual que moldou o Afro House", "excerpt": "Como o produtor e sacerdote iorubá transformou percussão ancestral e espiritualidade em referência mundial da house music.", "category": "HISTÓRIA", "accent": "#c58f36", "img": "assets/img/osunlade-yoruba-records-legado-spiritual-house.jpg", "alt": "Osunlade, fundador da Yoruba Records e pioneiro do Afro House", "url": "artigos/osunlade-yoruba-records-legado-spiritual-house.html", "external": false, "meta_right": "4 min leitura →"}, {"type": "article", "title": "O que é 3-Step? A evolução rítmica sul-africana que está conquistando DJs", "excerpt": "Três batidas sincopadas em vez do 4x4 tradicional: entenda o som que une Afro House, Amapiano e energia de pista.", "category": "TENDÊNCIAS", "accent": "#dc2626", "img": "assets/img/3-step-novo-subgenero-africa-do-sul-afro-house.jpg", "alt": "Culoe De Song, DJ e produtor sul-africano", "url": "artigos/3-step-novo-subgenero-africa-do-sul-afro-house.html", "external": false, "meta_right": "4 min leitura →"}, {"type": "radar", "title": "Black Coffee plays private set at Ye and Bianca Censori’s anniversary", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: We Rave You (CORE • AFRO HOUSE).", "category": "RADAR GLOBAL", "accent": "#0f766e", "img": "assets/img/o-que-e-afro-house-historia-raizes-africa-do-sul.jpg", "alt": "Black Coffee plays private set at Ye and Bianca Censori’s anniversary", "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQc2RyUFhua3dzNFdoMDFyRzB3azFRZEEzcXBnYnQzNGV2T19pRFZpRFpyVFNNVFpkQnR5ZEVCNTU4WmlyWFJyb21QYjEtcktoa1V3dWloMll1ZndIa0ZsSTk5cGxRRFVqSVpJd3dJNFhrbFZkVjlFRHd3cWwwa29CS0RqUnRHOEtCNlpRdlFadVNfUVZ6dnhlOXFQQVZVMXAy?oc=5", "external": true, "meta_right": "We Rave You ↗"}, {"type": "radar", "title": "Black Coffee To Headline ‘THIS IS ME’ In Lagos This December", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: Complex (CORE • AFRO HOUSE).", "category": "RADAR GLOBAL", "accent": "#0f766e", "img": "assets/img/black-coffee-durban-grammy-madison-square-garden.jpg", "alt": "Black Coffee To Headline ‘THIS IS ME’ In Lagos This December", "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPLUNFcFo2UmJXS0wzc1NrZmFYVzU5ZjJBTEZLS3Bha0JnUndQUEJ1VXZobnNTOVNuLXp1bktodlp6dGlIYWl6aWx1WUlnV3VXdzdPRWh5SlBGNDZXZ09IcFhYVXVWUzl1ODRyV2NQOHZmekpZVzJSa2FlY09VYXpaaC04eVJqRHB5WFE?oc=5", "external": true, "meta_right": "Complex ↗"}, {"type": "radar", "title": "Blanka Mazimela Returns to Get Physical Music with Mamela EP", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: Beatportal (DISCOVER • RELEASES).", "category": "RADAR GLOBAL", "accent": "#0f766e", "img": "assets/img/mercado-afro-house-2026-ims-splice-dados-reais.jpg", "alt": "Blanka Mazimela Returns to Get Physical Music with Mamela EP", "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPTnRHWW5Oa0Q4ZDRmYzRNdkVpY0ZvSG9peHJGTXM3MkVxanp2WFhxS2JveDFQUm1yVTJMclFhWVpjNEhEejRRV2tJcENYQVBxb0lOcXdid040Q3c2cFhta3U0SUtvdEQzdDFwQUI5SVNPalFFQ0pNQk5GdVIyd0RzaUxWV1gzUWdKQnZUWkxRTVJ5Sk1RVWE4NDhDd1FaWHZRNndrbFNpZw?oc=5", "external": true, "meta_right": "Beatportal ↗"}, {"type": "radar", "title": "SA: Bucie to release new Afro-house single on 19 November", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: Music In Africa (DISCOVER • RELEASES).", "category": "RADAR GLOBAL", "accent": "#0f766e", "img": "assets/img/alemanha-berlim-maior-mercado-afro-house-keinemusik.jpg", "alt": "SA: Bucie to release new Afro-house single on 19 November", "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNNjZCWGdySUdEazFubmFnd2ZGZ2RRTWlTZEtBM2VhX3cxaFdfVzZCdVZRcGpuUnIzLUktUXJBd0F6cWg5WFVweE5RQ0N5S3RSYUdUN1BpWVgxdUV3WXhnVnh1dUNfRGtyMkxWVFVXS3NMUUdadGotRWc0V3JDdjZsTk9ibFh4RVFGcjRaNFNkM0ZsM0N4N3FF?oc=5", "external": true, "meta_right": "Music In Africa ↗"}, {"type": "radar", "title": "Kitty Amor on Keeping Afro House Rooted as It Goes Global [Q&A]", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: Beatportal (LIVE / NOW • FESTIVALS).", "category": "RADAR GLOBAL", "accent": "#0f766e", "img": "assets/img/5-pilares-afro-house-global-para-acompanhar-2026.jpg", "alt": "Kitty Amor on Keeping Afro House Rooted as It Goes Global [Q&A]", "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPd29EQ0M4VHU1Y1o0UWNFQnl0VzVwZk1mQzRwYmJxSmJ3VlFKSm90Uk4zQVdQT2JyeUFtSFhvS01Da1ZMQmMwRjZvdWxDc0RyWHFiV2NsNVpfYUpWTDhXblRDMnh3QkxranQzRTdHQ2kzcGZReEpnQnR4eGRHeGRtdTU5OEprcDBEcEFJNTRpRjREb014N0hOTnlFNmg2dGVjTHM3Q19wOG4?oc=5", "external": true, "meta_right": "Beatportal ↗"}, {"type": "radar", "title": "SA: Zakes Bantwini collaborates with Sunglass Hut on exclusive three-track vinyl release", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: Music In Africa (SCENE • AFRICA & DIASPORA).", "category": "RADAR GLOBAL", "accent": "#0f766e", "img": "assets/img/tomorrowland-2026-palco-melodia-afro-house.jpg", "alt": "SA: Zakes Bantwini collaborates with Sunglass Hut on exclusive three-track vinyl release", "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPVHNEZnZTZDYzNFI0UjR0a0tmSU5sRl9qT3lLRWl6MWpQRkFDYTU0SU5JY2U1aEM5cmFZRy1fcUg4bHhySy1hS1pWMW1TTDA4dXA5RXoyZGZxNlNEY2tBWDNWSmdRSTNNNXVqTDIyYXZSYlNJZnF6YTd1UEhIOFNLeWhjRDVNUkNzOEt0eVdvY1AyV0hpZWlVdTdOUjJFNmpuQ3BJaFp6UGdMeHNLLTlfQ25veVBKSmViOVVMYy1MS08?oc=5", "external": true, "meta_right": "Music In Africa ↗"}, {"type": "radar", "title": "Songs from African Artists You Must Hear This Week", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: OkayAfrica (SCENE • AFRICA & DIASPORA).", "category": "RADAR GLOBAL", "accent": "#0f766e", "img": "assets/img/istambul-tel-aviv-dubai-novo-polo-afro-house.jpg", "alt": "Songs from African Artists You Must Hear This Week", "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPblFEZG1HaGRUQ0JkMDkyMmNVdzFUbTkyckxUNURmNWJ3eUktZExieG9va1htOXpPRDRYUXVqQ0pXNUw4YkYzSF9OdlNqRGRKajcwSno2ODN6a0ZuUE95YjQ0dkFydmdjTWpPTVk0UTVvcDdkN0Q4dXFUMDVoeklra3FvbGZIYzZkVXZyYmtR?oc=5", "external": true, "meta_right": "OkayAfrica ↗"}, {"type": "radar", "title": "How Is Germany Becoming A New Hub For Afro House Music", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: How Music Charts (CORE • AFRO HOUSE).", "category": "RADAR GLOBAL", "accent": "#b45309", "img": "assets/img/alemanha-berlim-maior-mercado-afro-house-keinemusik.jpg", "alt": "How Is Germany Becoming A New Hub For Afro House Music", "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxObmRoQWcwVDJCaTNwaHVFWVlQNnBERWU4QUtaX05HeHE5V2FyTXhJOWxvYzUwbTlyMkZqODZpbngzbXNpTy1fV2RYMmIzeVBOeUtpbGtIbUVFMjc4Tmd2Z2llT0xyNTY4UGV6alNCOWFVcUVEOXFvVkw2eFgzVHdQUFJRVVZ6aHNjZ3ln?oc=5", "external": true, "meta_right": "How Music Charts ↗"}, {"type": "radar", "title": "Black Coffee @ Buda Castle | Music in Budapest", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: Time Out Worldwide (CORE • AFRO HOUSE).", "category": "RADAR GLOBAL", "accent": "#b45309", "img": "assets/img/amapiano-vs-afro-house-diferencas-bpm-groove.jpg", "alt": "Black Coffee @ Buda Castle | Music in Budapest", "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5EeGMtWHh5RGNqRTNITGhGUWZ5YzI3UElqTGNNZVl2UzdCRVdvSWR0UTlPdUh4VlhvZUR3SWwxeTdDblZNZUViTVl6Q2xGM0owakM4NmRVN3d1N1Q3VmRuOS05cS1pejQtSXpfSWhYeGs?oc=5", "external": true, "meta_right": "Time Out Worldwide ↗"}, {"type": "radar", "title": "Get Yourself A Black Coffee And Twende Open Air", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: Capital FM Africa (CORE • AFRO HOUSE).", "category": "RADAR GLOBAL", "accent": "#b45309", "img": "assets/img/5-pilares-afro-house-global-para-acompanhar-2026.jpg", "alt": "Get Yourself A Black Coffee And Twende Open Air", "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE13THBzc3BrdVg0M01iUTJkOVZhbVlINlAxQ3I4V2hIazdyclZaV3N1RDlTQ2xKbWxRRUFPdWcwbUdXWDFJTm5qcWl2T3Y3SmJ6M19VOHlFRllodzhydWdxWUJQUjl5U1puQ2pYM1EtTlJ1ZHJSUFcwUG1JV3Bidw?oc=5", "external": true, "meta_right": "Capital FM Africa ↗"}, {"type": "radar", "title": "Black Coffee Is Bringing An Afro-House Orchestra Experience To London’s O2", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: Yahoo (CORE • AFRO HOUSE).", "category": "RADAR GLOBAL", "accent": "#b45309", "img": "assets/img/melhores-faixas-afro-house-para-tocar-no-set.jpg", "alt": "Black Coffee Is Bringing An Afro-House Orchestra Experience To London’s O2", "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNakhqQ2VhV2VtbG10RWtqS3lyR0RYZkpNaTIzVlczc0xHbEZ4MkxFWlNxU0pGUE0ta3BRekdMY2xwMW1GcE9CeFJHRDlBNVlzMEl3WFNaeFYxekM5U1V1RWVISGk2MWhabEhid3FvYjBhcEMwVTRyZWJZVDFIUXJVYTdMd2hHUkIxYmhsNkxNTDQzMWVseGMyR2N3QWZLMFU?oc=5", "external": true, "meta_right": "Yahoo ↗"}, {"type": "radar", "title": "Fairplay & Roo Drop Breezy Arabic Afro-House Cut ‘Al Jaw’", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: SceneNoise (CORE • AFRO HOUSE).", "category": "RADAR GLOBAL", "accent": "#b45309", "img": "assets/img/da-capo-enoo-napa-culoe-de-song-afro-tech.jpg", "alt": "Fairplay & Roo Drop Breezy Arabic Afro-House Cut ‘Al Jaw’", "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPMWd4R1dmQzFRMV9RTEc5VmwxZmV0Wk84UC1vU01JRjAyVGo3MzJOaDJOSEgzZnA0a3JQTkVab2FIcXpoWWlmQUpSTXdIVmhOdHZKRkNlME15TFBzLUlwN1M1RGpPaGdXdk9jMmZlRWtVR0lpQnZPeG45N0lCeU12QmY5djlkR3BmcU1QcGJ4cw?oc=5", "external": true, "meta_right": "SceneNoise ↗"}, {"type": "radar", "title": "Fusion teams up with Jammer to release new afro-house single ‘Kilometer’ via Mas Tiempo", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: Mixtape Madness (DISCOVER • RELEASES).", "category": "RADAR GLOBAL", "accent": "#b45309", "img": "assets/img/afro-house-no-brasil-conexao-diaspora-cenas.jpg", "alt": "Fusion teams up with Jammer to release new afro-house single ‘Kilometer’ via Mas Tiempo", "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOTHd2TUp4b1VRTTZJbndEQXR2R1FVMmFwbWRQTFE2TURBbTRJYkRpZVZJSnR5ZW53SjBYRVl3WGZSSF8tUmlXRVNpblFHVDYwNmtCSDhIeUlhTnRPUGhPbXcxUmdhYlY0MlFfRURCSWJrQUR4UjgzRS1BSHJCZEJTcXdSNGhvajRxelVMUVY1aXc5ZUhkdjdEZUNVT3MycXFhS0YwbHVpQ21aQTJPbXdLZlA0OVMzaFQ0ejBFSG9GQjJPbFBrUzVv?oc=5", "external": true, "meta_right": "Mixtape Madness ↗"}, {"type": "radar", "title": "Shoba & Atmos Blaq - 'Picture Perfect (Original)' Official Audio", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: stupidDOPE (DISCOVER • RELEASES).", "category": "RADAR GLOBAL", "accent": "#b45309", "img": "assets/img/como-lancar-musica-afro-house-beatport-traxsource-spotify.jpg", "alt": "Shoba & Atmos Blaq - 'Picture Perfect (Original)' Official Audio", "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZUYwRFVaMmU1VTNLbk9saFlEX0dZcVF5RzRJczNuRmxHV2JHdndLZThVUEwxOVpDR1dXOXdzU01TVU8taTZ5Tm0yeXY5dVdZb2Jobi1TUncwMFJaZkg1MlZ6QW5vS09FS3VtMjVvQ2xKeXJYM1czYjNIdW5OOHdGbUZWLUZta2JHN3N6OXJmbnJxSGNudjNFRGJGaW9XSDFweTJpZUN1RHhQUVE?oc=5", "external": true, "meta_right": "stupidDOPE ↗"}, {"type": "radar", "title": "Juliet Ariel and Karim Naas Join Forces on Hypnotic New Afro House Single ‘11:11’", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: PLAYY. Magazine (DISCOVER • RELEASES).", "category": "RADAR GLOBAL", "accent": "#b45309", "img": "assets/img/osunlade-yoruba-records-legado-spiritual-house.jpg", "alt": "Juliet Ariel and Karim Naas Join Forces on Hypnotic New Afro House Single ‘11:11’", "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNQU9fY3RnclZoQkVwS1J2aW5rYzAtN0MxWVVFQWN2aWN0TmFVT1hXa1Rva1hLdDVIcEFjSmljUkRKUVVTcWtRQ1ZMb05SQ05zZVRESXRYNV91TWtDOVUwU2hoNGlfWmVXVG5hNnN4NngwNkcwY0czZUYxTFFjUXpmNkVCSjJhR3E5M3Y4b1dXd3kxRjQ1dTQzUThVTGdXdjl0OU9CTGpKYnFtYUk?oc=5", "external": true, "meta_right": "PLAYY. Magazine ↗"}, {"type": "radar", "title": "Audio Paak Returns With New Afro House Single ‘Fire’", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: EDM House Network (DISCOVER • RELEASES).", "category": "RADAR GLOBAL", "accent": "#b45309", "img": "assets/img/3-step-novo-subgenero-africa-do-sul-afro-house.jpg", "alt": "Audio Paak Returns With New Afro House Single ‘Fire’", "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPbnVlaVJhYzE4T29nNWtDQjVtODY1TTh4U3drLVd4QnJQUU1uQUZIY2J0MnhrVWNtdlhnbHk5ZHFic1JkQ3hpRDZaN2d3ODh6Z096ek9MeldSeGNkekR2U3JmS0lhVG1sajlwS1N0d28xSHVOaU16Vk4wdDBSQmpCUlE1QkQyUQ?oc=5", "external": true, "meta_right": "EDM House Network ↗"}, {"type": "radar", "title": "Prince Kaybee Teams Up With Ben September On New Single ‘Veliry’", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: Your EDM (DISCOVER • RELEASES).", "category": "RADAR GLOBAL", "accent": "#b45309", "img": "assets/img/o-que-e-afro-house-historia-raizes-africa-do-sul.jpg", "alt": "Prince Kaybee Teams Up With Ben September On New Single ‘Veliry’", "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQRXVUMlF4QWhOQ1U2Zzc1ZktwR2p1NlplVUhrWU1wMm9VQTFpOG51QnowNkk5cHhBNnYzREhpYTlWdkc1YUZQcktUMnhTRnZvTWJoN2l4OVphOXBsbmIzSE5pcnpJWXp2d2NMMDdYb3pPa1g4TEcwRUNKTldyZUpzMVdZY01jNEJLMnJKWG9hVU5sdDdUMktzTXRCMlRHX2s?oc=5", "external": true, "meta_right": "Your EDM ↗"}, {"type": "radar", "title": "Ibiza Insiders' Guide: Afro House", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: Ibiza Spotlight (LIVE / NOW • FESTIVALS).", "category": "RADAR GLOBAL", "accent": "#b45309", "img": "assets/img/black-coffee-durban-grammy-madison-square-garden.jpg", "alt": "Ibiza Insiders' Guide: Afro House", "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPOGpFOFk0M0dDUTdSOEVCMDhUR2RXd3haS2J0aUlBcnR2Z2N4bFFQQ0VBMElFNlJHZER2UTJjNVpGWXgyX2JWTnJ3dW1mNzJ6NTRQVVpnWFFmcEZJY3Yyc0ZKSXdac1BGcW5JTy0yNDNVZG5KeUpqTXlUN3NING1TWFlGMDhDdTA?oc=5", "external": true, "meta_right": "Ibiza Spotlight ↗"}, {"type": "radar", "title": "NoThankYou almost scrapped “Sambei.” Now, it’s a certified afro-house hit", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: Miami New Times (LIVE / NOW • FESTIVALS).", "category": "RADAR GLOBAL", "accent": "#b45309", "img": "assets/img/mercado-afro-house-2026-ims-splice-dados-reais.jpg", "alt": "NoThankYou almost scrapped “Sambei.” Now, it’s a certified afro-house hit", "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQeEJaQWtUak10WWRtcUFxRHpDdThnemZXbnpvNjZ3Qnk2Yk9VcFJzMTdLcGlTek5QQVBreDBrZFJJcDlTUTh5QUo4SmhublpTejVzZWdpZ3FjOFZxZ1RJUnhWWHl3U256eUNKRU1OUEtQVVBOZDVwbmVhaE50WjI3Wjh1Z1RjZU5iMGs5LXdIMFpKTFN4RU1kTlh0TllLcXBIbjVjaUFaV3Q2N0JlVUN1QS1CNUc?oc=5", "external": true, "meta_right": "Miami New Times ↗"}, {"type": "radar", "title": "ERAN, Aycond & NOTHANKYOU Hit No. 1 on Beatport Afro House Chart With ‘Sambei’", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: EDM House Network (LIVE / NOW • FESTIVALS).", "category": "RADAR GLOBAL", "accent": "#b45309", "img": "assets/img/alemanha-berlim-maior-mercado-afro-house-keinemusik.jpg", "alt": "ERAN, Aycond & NOTHANKYOU Hit No. 1 on Beatport Afro House Chart With ‘Sambei’", "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPbXprYUxRdmgzTTRJVU40VC1rU3lJSUtHSkFfQXFMeGRQLXJRa3ZXM1h6WG5TUllLZVVDMklQMmpwdHpuMUo3OUJ0ZHZQdVJtV3A3aG8wOVFHNXF4SWdnTVQ2M3dTaUtlWXhmN1RnTVlOV3hkWndvNUhFWmp3ekE2NUFKNkl2TUl0dndyeHhLRXRCTFQtUndERS13aTI0TkxEdkYw?oc=5", "external": true, "meta_right": "EDM House Network ↗"}];
     const BATCH_SIZE = 6;
@@ -486,15 +614,24 @@ footer a:hover { color: var(--amber); }
     });
 
     const inp = document.getElementById('site-search');
-    if (inp) inp.addEventListener('input', () => {
-      searchQuery = inp.value.trim().toLowerCase();
+    const mobInp = document.getElementById('mob-site-search');
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
       resetFeed();
-    });
+      if (searchQuery) {
+        const feedEl = document.getElementById('feed');
+        if (feedEl && window.scrollY < 160) feedEl.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+    if (inp) inp.addEventListener('input', () => handleSearch(inp.value));
+    if (mobInp) mobInp.addEventListener('input', () => handleSearch(mobInp.value));
 
     function switchEmbed(url, btn) {
       document.querySelectorAll('.etab').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById('home-embed-frame').src = url;
+      const ext = document.getElementById('embed-ext-link');
+      if (ext) ext.href = url;
     }
   </script>
 </body>
