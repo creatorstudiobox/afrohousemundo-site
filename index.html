@@ -30,22 +30,29 @@ html { scroll-behavior: smooth; }
 body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; line-height: 1.6; }
 a { color: inherit; }
 
-/* TOP EDITORIAL HEADER */
-.top-strip { background: #fff; border-bottom: 1px solid var(--border); padding: 14px 20px; }
-.top-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+/* SLEEK SINGLE STICKY HEADER (NO LOOSE MENU CLUTTER) */
+.top-strip { background: rgba(255,255,255,.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 12px 20px; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 14px rgba(0,0,0,.05); }
+.top-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
 .logo-link { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.logo-link img { height: 42px; width: 42px; border-radius: 9px; object-fit: cover; }
-.logo-word { font-family: Georgia, serif; font-size: 24px; font-weight: 900; letter-spacing: -0.02em; }
+.logo-link img { height: 40px; width: 40px; border-radius: 9px; object-fit: cover; }
+.logo-word { font-family: Georgia, serif; font-size: 22px; font-weight: 900; letter-spacing: -0.02em; }
 .logo-word span { color: var(--gold); }
-.search-box input { padding: 9px 16px; border: 1px solid #d6d3c8; border-radius: 999px; font-size: 13px; width: 250px; background: #faf9f5; }
-.social-mini { display: flex; gap: 8px; flex-wrap: wrap; }
-.social-mini a { text-decoration: none; font-size: 12px; font-weight: 800; padding: 7px 13px; border-radius: 999px; background: #111; color: #fff; }
-.social-mini a.gold { background: var(--amber); color: #111; }
+.search-box input { padding: 9px 16px; border: 1px solid #d6d3c8; border-radius: 999px; font-size: 13px; width: 240px; background: #faf9f5; outline: none; }
+.search-box input:focus { border-color: var(--gold); background: #fff; }
+.inpage-nav { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.inpage-nav a { text-decoration: none; font-size: 12px; font-weight: 800; padding: 8px 13px; border-radius: 999px; background: #f4f2eb; color: #111; border: 1px solid var(--border); transition: .15s; }
+.inpage-nav a:hover { background: #111; color: var(--amber); border-color: #111; }
+.inpage-nav a.gold { background: var(--amber); color: #111; border-color: var(--amber); }
 
-.nav-bar { background: var(--green); color: #fff; position: sticky; top: 0; z-index: 40; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
-.nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap; }
-.nav-inner a { color: #fff; font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; padding: 12px 13px; text-decoration: none; transition: .15s; }
-.nav-inner a:hover { background: rgba(0,0,0,.18); }
+/* INFINITE SCROLL SENTINEL & FEED ANIMATION */
+@keyframes cardFadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.art-card.reveal { animation: cardFadeIn .35s ease forwards; }
+.feed-status-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; font-size: 12.5px; color: var(--muted); font-weight: 700; }
+.scroll-sentinel { text-align: center; padding: 30px 16px 12px; color: var(--muted); font-size: 13px; font-weight: 700; }
+.load-more-btn { background: #111; color: var(--amber); border: none; padding: 11px 22px; border-radius: 999px; font-weight: 800; font-size: 12.5px; cursor: pointer; margin-top: 8px; }
+.load-more-btn:hover { background: var(--green); color: #fff; }
+.spinner-dots { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); margin: 0 3px; animation: pulseDot 1s infinite alternate; }
+@keyframes pulseDot { from { opacity: .25; transform: scale(.8); } to { opacity: 1; transform: scale(1.2); } }
 
 /* LIVE MARKET TICKER BAR */
 .ticker { background: var(--dark); color: #e7e5e4; font-size: 12px; font-weight: 700; padding: 9px 20px; border-bottom: 1px solid #26221e; }
@@ -175,27 +182,16 @@ footer a:hover { color: var(--amber); }
         <div class="logo-word">AfroHouse<span>Mundo</span></div>
       </a>
       <div class="search-box">
-        <input type="search" id="site-search" placeholder="Buscar artistas, histórias, dados..." />
+        <input type="search" id="site-search" placeholder="Buscar no feed (artistas, dados...)" />
       </div>
-      <div class="social-mini">
-        <a href="https://open.spotify.com/playlist/4KtSXxHf8Vhma3XwNJyQXT" target="_blank">🎧 Playlist Essencial</a>
-        <a href="https://kit-de-lancamento.fillout.com/t/8NHz7W7Xjqus" target="_blank">📝 Enviar Música</a>
-        <a class="gold" href="partners.html">💼 Anuncie / Partner</a>
-      </div>
+      <nav class="inpage-nav" aria-label="Navegação da página">
+        <a href="index.html#feed">📰 Feed</a>
+        <a href="index.html#playlist">🎧 Playlist</a>
+        <a href="index.html#envios">📝 Envios &amp; Contato</a>
+        <a class="gold" href="index.html#newsletter">✉️ Newsletter</a>
+      </nav>
     </div>
   </header>
-  <nav class="nav-bar">
-    <div class="nav-inner">
-      <a href="index.html">Todas as Matérias</a>
-      <a href="https://open.spotify.com/playlist/4KtSXxHf8Vhma3XwNJyQXT" target="_blank">Playlist Spotify Essencial ↗</a>
-      <a href="index.html#envios">Enviar Lançamento (Grátis)</a>
-      <a href="index.html#envios">Divulgar Evento</a>
-      <a href="partners.html">Parcerias &amp; Media Kit</a>
-      <a href="links.html">Hub de Links</a>
-      <a href="sobre.html">Sobre</a>
-      <a href="contato.html">Contato</a>
-    </div>
-  </nav>
   <div class="ticker">
     <div class="ticker-inner">
       <span>📊 <strong>DADOS 2026:</strong> Mercado Eletrônico em <strong>US$ 15,1B</strong> (IMS 2026) • Samples Afro House <strong>+778%</strong> (Splice) • Alemanha <strong>#1</strong></span>
@@ -203,7 +199,7 @@ footer a:hover { color: var(--amber); }
     </div>
   </div>
   <main class="wrap">
-    <!-- HERO FEATURED EDITORIAL -->
+    <!-- 1. HERO FEATURED EDITORIAL -->
     <section class="hero-grid">
       <a class="hero-main" href="artigos/o-que-e-afro-house-historia-raizes-africa-do-sul.html">
         <img src="assets/img/o-que-e-afro-house-historia-raizes-africa-do-sul.jpg" alt="Oskido, um dos pioneiros do Afro House na África do Sul" />
@@ -238,17 +234,17 @@ footer a:hover { color: var(--amber); }
         </a></div>
     </section>
 
-    <!-- MISSION + LIVE EMBEDDED SPOTIFY PLAYLIST -->
-    <section class="mission-split">
+    <!-- 2. MISSION + LIVE EMBEDDED SPOTIFY PLAYLIST -->
+    <section class="mission-split" id="playlist">
       <div>
         <div class="mission-kicker">MÍDIA &amp; INTELIGÊNCIA • AFRO HOUSE</div>
         <h2>Música, Cultura e Negócios do Afro House</h2>
         <p>AfroHouseMundo é uma plataforma independente de mídia e inteligência dedicada à música, cultura e negócios do Afro House e da música eletrônica africana no Brasil e no mundo.</p>
         <div class="editorial-pills">
-          <a href="index.html#materias">📰 Todas as Matérias</a>
+          <a href="#feed">📰 Todas as Matérias</a>
           <a href="https://open.spotify.com/playlist/4KtSXxHf8Vhma3XwNJyQXT" target="_blank">🎧 Playlist Spotify Essencial ↗</a>
-          <a href="https://kit-de-lancamento.fillout.com/t/8NHz7W7Xjqus" target="_blank">📝 Enviar Lançamento (Grátis) ↗</a>
-          <a href="https://quero-divulgar-meu-evento.zite.so/" target="_blank">🎟️ Divulgar Evento ↗</a>
+          <a href="#envios">📝 Enviar Lançamento (Grátis)</a>
+          <a href="#envios">🎟️ Divulgar Evento</a>
         </div>
       </div>
       <div>
@@ -256,15 +252,14 @@ footer a:hover { color: var(--amber); }
       </div>
     </section>
 
-    <!-- INTERACTIVE CONTATO & ENVIOS HUB RIGHT NEAR THE TOP (EMBEDDED FILLOUT + ZITE + DIRECT CARDS) -->
-    <section class="embed-hub" id="envios" style="margin:0 0 32px;">
+    <!-- 3. INTERACTIVE CONTATO & ENVIOS HUB RIGHT INSIDE THE LANDING PAGE -->
+    <section class="embed-hub" id="envios" style="margin:0 0 34px;">
       <div class="embed-head">
         <div>
-          <span style="font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--terracotta);text-transform:uppercase;">CONTATO, ENVIOS &amp; PARCERIAS • AO VIVO NO PORTAL</span>
+          <span style="font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--terracotta);text-transform:uppercase;">CONTATO, ENVIOS &amp; PARCERIAS • TUDO NESTA PÁGINA</span>
           <h2>Envie sua Música, Divulgue seu Evento ou Fale Conosco</h2>
           <p style="font-size:14px;color:var(--muted);margin-top:4px;">Acesse os canais diretos ou preencha o formulário embutido abaixo sem sair do AfroHouseMundo.</p>
         </div>
-        <a href="contato.html" style="font-size:12.5px;font-weight:800;color:var(--green);text-decoration:none;">Abrir página completa de Contato →</a>
       </div>
       <div class="direct-cards" style="margin:0 0 18px;">
         <a class="dcard" style="background:#16a34a;" href="https://api.whatsapp.com/send/?phone=5562981606557&text=Tem+interesse+em+fazer+uma+parceria%3F+Vamos+conversar%21+Clique+aqui+e+entre+em+contato.&type=phone_number&app_absent=0" target="_blank">💬 WhatsApp Parcerias ↗<span>Atendimento direto para publis &amp; projetos</span></a>
@@ -278,11 +273,16 @@ footer a:hover { color: var(--amber); }
       <iframe id="home-embed-frame" class="embed-frame" src="https://kit-de-lancamento.fillout.com/t/8NHz7W7Xjqus" loading="lazy" title="Formulário AfroHouseMundo"></iframe>
     </section>
 
-    <!-- ALL 16 SEO ARTICLES GRID -->
-    <div class="sec-banner" id="materias">TODAS AS MATÉRIAS • EDITORIAL, DADOS &amp; CENA GLOBAL</div>
-    <div class="filter-strip"><button class="cat-btn active" data-filter="TODOS">TODOS</button><button class="cat-btn " data-filter="HISTÓRIA">HISTÓRIA</button><button class="cat-btn " data-filter="ARTISTAS">ARTISTAS</button><button class="cat-btn " data-filter="INDÚSTRIA">INDÚSTRIA</button><button class="cat-btn " data-filter="CENA GLOBAL">CENA GLOBAL</button><button class="cat-btn " data-filter="MÚSICA">MÚSICA</button><button class="cat-btn " data-filter="FESTIVAIS">FESTIVAIS</button><button class="cat-btn " data-filter="EDUCACIONAL">EDUCACIONAL</button><button class="cat-btn " data-filter="GROWTH">GROWTH</button></div>
-    <div class="mag-grid" id="mag-grid">
-        <a class="art-card" data-cat="HISTÓRIA" data-title="o que é afro house? história, raízes na áfrica do sul e dna musical" href="artigos/o-que-e-afro-house-historia-raizes-africa-do-sul.html">
+    <!-- 4. INFINITE SCROLL EDITORIAL & RADAR FEED (FILTERED RIGHT INSIDE THE LANDING PAGE) -->
+    <section id="feed">
+      <div class="sec-banner" id="materias">FEED DE CONTEÚDOS • EDITORIAL, DADOS &amp; RADAR GLOBAL</div>
+      <div class="filter-strip"><button class="cat-btn active" data-filter="TODOS">TODOS</button><button class="cat-btn " data-filter="HISTÓRIA">HISTÓRIA</button><button class="cat-btn " data-filter="ARTISTAS">ARTISTAS</button><button class="cat-btn " data-filter="INDÚSTRIA">INDÚSTRIA</button><button class="cat-btn " data-filter="CENA GLOBAL">CENA GLOBAL</button><button class="cat-btn " data-filter="MÚSICA">MÚSICA</button><button class="cat-btn " data-filter="FESTIVAIS">FESTIVAIS</button><button class="cat-btn " data-filter="EDUCACIONAL">EDUCACIONAL</button><button class="cat-btn " data-filter="GROWTH">GROWTH</button><button class="cat-btn " data-filter="RADAR GLOBAL">RADAR GLOBAL</button></div>
+      <div class="feed-status-bar">
+        <span id="feed-counter">Exibindo 6 de 36 conteúdos</span>
+        <span>Role para carregar automaticamente ↓</span>
+      </div>
+      <div class="mag-grid" id="mag-grid">
+        <a class="art-card" data-cat="HISTÓRIA" href="artigos/o-que-e-afro-house-historia-raizes-africa-do-sul.html">
           <div class="art-thumb">
             <img src="assets/img/o-que-e-afro-house-historia-raizes-africa-do-sul.jpg" alt="Oskido, um dos pioneiros do Afro House na África do Sul" loading="lazy" />
             <span class="art-cat" style="background:#ea580c">HISTÓRIA</span>
@@ -293,7 +293,7 @@ footer a:hover { color: var(--amber); }
             <div class="art-meta"><span>HISTÓRIA</span><span>6 min leitura →</span></div>
           </div>
         </a>
-        <a class="art-card" data-cat="ARTISTAS" data-title="black coffee: de durban ao grammy e ao madison square garden" href="artigos/black-coffee-durban-grammy-madison-square-garden.html">
+        <a class="art-card" data-cat="ARTISTAS" href="artigos/black-coffee-durban-grammy-madison-square-garden.html">
           <div class="art-thumb">
             <img src="assets/img/black-coffee-durban-grammy-madison-square-garden.jpg" alt="Black Coffee, DJ e produtor sul-africano vencedor do Grammy" loading="lazy" />
             <span class="art-cat" style="background:#c58f36">ARTISTAS</span>
@@ -304,7 +304,7 @@ footer a:hover { color: var(--amber); }
             <div class="art-meta"><span>ARTISTAS</span><span>5 min leitura →</span></div>
           </div>
         </a>
-        <a class="art-card" data-cat="INDÚSTRIA" data-title="os números reais do boom do afro house em 2026 (ims, splice e chartmetric)" href="artigos/mercado-afro-house-2026-ims-splice-dados-reais.html">
+        <a class="art-card" data-cat="INDÚSTRIA" href="artigos/mercado-afro-house-2026-ims-splice-dados-reais.html">
           <div class="art-thumb">
             <img src="assets/img/mercado-afro-house-2026-ims-splice-dados-reais.jpg" alt="Coletivo Keinemusik, referência do Afro House em Berlim" loading="lazy" />
             <span class="art-cat" style="background:#dc2626">INDÚSTRIA</span>
@@ -315,7 +315,7 @@ footer a:hover { color: var(--amber); }
             <div class="art-meta"><span>INDÚSTRIA</span><span>6 min leitura →</span></div>
           </div>
         </a>
-        <a class="art-card" data-cat="CENA GLOBAL" data-title="como a alemanha ultrapassou os eua e berlim virou epicentro do afro house" href="artigos/alemanha-berlim-maior-mercado-afro-house-keinemusik.html">
+        <a class="art-card" data-cat="CENA GLOBAL" href="artigos/alemanha-berlim-maior-mercado-afro-house-keinemusik.html">
           <div class="art-thumb">
             <img src="assets/img/alemanha-berlim-maior-mercado-afro-house-keinemusik.jpg" alt="Rampa, integrante do coletivo Keinemusik em Berlim" loading="lazy" />
             <span class="art-cat" style="background:#0284c7">CENA GLOBAL</span>
@@ -326,7 +326,7 @@ footer a:hover { color: var(--amber); }
             <div class="art-meta"><span>CENA GLOBAL</span><span>5 min leitura →</span></div>
           </div>
         </a>
-        <a class="art-card" data-cat="MÚSICA" data-title="a história de &#x27;osama&#x27;: como zakes bantwini &amp; kasango criaram um hino geracional" href="artigos/zakes-bantwini-kasango-osama-hino-afro-house.html">
+        <a class="art-card" data-cat="MÚSICA" href="artigos/zakes-bantwini-kasango-osama-hino-afro-house.html">
           <div class="art-thumb">
             <img src="assets/img/zakes-bantwini-kasango-osama-hino-afro-house.jpg" alt="Capa do single Osama de Zakes Bantwini e Kasango" loading="lazy" />
             <span class="art-cat" style="background:#d97706">MÚSICA</span>
@@ -337,7 +337,7 @@ footer a:hover { color: var(--amber); }
             <div class="art-meta"><span>MÚSICA</span><span>4 min leitura →</span></div>
           </div>
         </a>
-        <a class="art-card" data-cat="FESTIVAIS" data-title="tomorrowland 2026 e o primeiro line-up 100% afro house no palco melodia" href="artigos/tomorrowland-2026-palco-melodia-afro-house.html">
+        <a class="art-card" data-cat="FESTIVAIS" href="artigos/tomorrowland-2026-palco-melodia-afro-house.html">
           <div class="art-thumb">
             <img src="assets/img/tomorrowland-2026-palco-melodia-afro-house.jpg" alt="Themba, DJ e produtor sul-africano de Afro House" loading="lazy" />
             <span class="art-cat" style="background:#ea580c">FESTIVAIS</span>
@@ -347,126 +347,13 @@ footer a:hover { color: var(--amber); }
             <p>O significado histórico da curadoria dedicada ao Afro House no palco Melodia e o que isso sinaliza para os festivais globais.</p>
             <div class="art-meta"><span>FESTIVAIS</span><span>4 min leitura →</span></div>
           </div>
-        </a>
-        <a class="art-card" data-cat="CENA GLOBAL" data-title="istambul, tel aviv e dubai: o maior polo de afro house fora de ny e la" href="artigos/istambul-tel-aviv-dubai-novo-polo-afro-house.html">
-          <div class="art-thumb">
-            <img src="assets/img/istambul-tel-aviv-dubai-novo-polo-afro-house.jpg" alt="Francis Mercier, DJ e produtor internacional de Afro House" loading="lazy" />
-            <span class="art-cat" style="background:#0f766e">CENA GLOBAL</span>
-          </div>
-          <div class="art-body">
-            <h2>Istambul, Tel Aviv e Dubai: o maior polo de Afro House fora de NY e LA</h2>
-            <p>Por que o eixo Oriente Médio–Mediterrâneo se tornou decisivo para turnês, beach clubs e novos produtores do gênero.</p>
-            <div class="art-meta"><span>CENA GLOBAL</span><span>5 min leitura →</span></div>
-          </div>
-        </a>
-        <a class="art-card" data-cat="INDÚSTRIA" data-title="inteligência artificial no afro house: o debate levantado por caiiro e shimza" href="artigos/debate-ia-no-afro-house-caiiro-shimza-etica.html">
-          <div class="art-thumb">
-            <img src="assets/img/debate-ia-no-afro-house-caiiro-shimza-etica.jpg" alt="Caiiro, produtor sul-africano de Afro House" loading="lazy" />
-            <span class="art-cat" style="background:#7c3aed">INDÚSTRIA</span>
-          </div>
-          <div class="art-body">
-            <h2>Inteligência Artificial no Afro House: o debate levantado por Caiiro e Shimza</h2>
-            <p>Entre o uso criativo de vocais gerados por IA e a denúncia de artistas falsos que copiam trechos de Instagram.</p>
-            <div class="art-meta"><span>INDÚSTRIA</span><span>5 min leitura →</span></div>
-          </div>
-        </a>
-        <a class="art-card" data-cat="EDUCACIONAL" data-title="amapiano vs afro house: entenda as diferenças de bpm, baixo e percussão" href="artigos/amapiano-vs-afro-house-diferencas-bpm-groove.html">
-          <div class="art-thumb">
-            <img src="assets/img/amapiano-vs-afro-house-diferencas-bpm-groove.jpg" alt="Kabza De Small, um dos maiores nomes do Amapiano" loading="lazy" />
-            <span class="art-cat" style="background:#16a34a">EDUCACIONAL</span>
-          </div>
-          <div class="art-body">
-            <h2>Amapiano vs Afro House: entenda as diferenças de BPM, baixo e percussão</h2>
-            <p>Os dois gigantes sul-africanos dividem raízes e pistas, mas têm estruturas rítmicas distintas. Saiba como diferenciá-los.</p>
-            <div class="art-meta"><span>EDUCACIONAL</span><span>5 min leitura →</span></div>
-          </div>
-        </a>
-        <a class="art-card" data-cat="CHART ROOM" data-title="5 pilares do afro house global que todo fã e dj precisa acompanhar em 2026" href="artigos/5-pilares-afro-house-global-para-acompanhar-2026.html">
-          <div class="art-thumb">
-            <img src="assets/img/5-pilares-afro-house-global-para-acompanhar-2026.jpg" alt="Shimza, DJ, produtor e fundador da Kunye Records" loading="lazy" />
-            <span class="art-cat" style="background:#c58f36">CHART ROOM</span>
-          </div>
-          <div class="art-body">
-            <h2>5 pilares do Afro House global que todo fã e DJ precisa acompanhar em 2026</h2>
-            <p>De Black Coffee e Keinemusik a Zakes Bantwini, Caiiro e Shimza: o mapa essencial para entender o som atual.</p>
-            <div class="art-meta"><span>CHART ROOM</span><span>5 min leitura →</span></div>
-          </div>
-        </a>
-        <a class="art-card" data-cat="PLAYLISTS" data-title="as melhores faixas de afro house para salvar no seu próximo set" href="artigos/melhores-faixas-afro-house-para-tocar-no-set.html">
-          <div class="art-thumb">
-            <img src="assets/img/melhores-faixas-afro-house-para-tocar-no-set.jpg" alt="Capa do single Drive de Black Coffee e David Guetta" loading="lazy" />
-            <span class="art-cat" style="background:#ea580c">PLAYLISTS</span>
-          </div>
-          <div class="art-body">
-            <h2>As melhores faixas de Afro House para salvar no seu próximo set</h2>
-            <p>Seleção curada a partir do Beatport, Traxsource e clássicos modernos que funcionam do warm-up ao peak time.</p>
-            <div class="art-meta"><span>PLAYLISTS</span><span>4 min leitura →</span></div>
-          </div>
-        </a>
-        <a class="art-card" data-cat="ARTISTAS" data-title="da capo, enoo napa e culoe de song: a força do afro tech sul-africano" href="artigos/da-capo-enoo-napa-culoe-de-song-afro-tech.html">
-          <div class="art-thumb">
-            <img src="assets/img/da-capo-enoo-napa-culoe-de-song-afro-tech.jpg" alt="Da Capo, produtor sul-africano referência no Afro Tech" loading="lazy" />
-            <span class="art-cat" style="background:#b45309">ARTISTAS</span>
-          </div>
-          <div class="art-body">
-            <h2>Da Capo, Enoo Napa e Culoe De Song: a força do Afro Tech sul-africano</h2>
-            <p>Mais sombrio, percussivo e futurista: conheça a escola Afro Tech que hipnotiza pistas de clubes pelo mundo.</p>
-            <div class="art-meta"><span>ARTISTAS</span><span>5 min leitura →</span></div>
-          </div>
-        </a>
-        <a class="art-card" data-cat="CENA GLOBAL" data-title="afro house no brasil: a conexão rítmica natural com a diáspora africana" href="artigos/afro-house-no-brasil-conexao-diaspora-cenas.html">
-          <div class="art-thumb">
-            <img src="assets/img/afro-house-no-brasil-conexao-diaspora-cenas.jpg" alt="Hugel, DJ e produtor com forte conexão com a cena latina e brasileira" loading="lazy" />
-            <span class="art-cat" style="background:#16a34a">CENA GLOBAL</span>
-          </div>
-          <div class="art-body">
-            <h2>Afro House no Brasil: a conexão rítmica natural com a diáspora africana</h2>
-            <p>De São Paulo e Rio à Bahia e Minas Gerais: por que o público e os produtores brasileiros abraçaram o Afro House.</p>
-            <div class="art-meta"><span>CENA GLOBAL</span><span>5 min leitura →</span></div>
-          </div>
-        </a>
-        <a class="art-card" data-cat="GROWTH" data-title="guia prático: como lançar sua track de afro house no beatport, traxsource e spotify" href="artigos/como-lancar-musica-afro-house-beatport-traxsource-spotify.html">
-          <div class="art-thumb">
-            <img src="assets/img/como-lancar-musica-afro-house-beatport-traxsource-spotify.jpg" alt="Enoo Napa, produtor sul-africano de Afro House e Afro Tech" loading="lazy" />
-            <span class="art-cat" style="background:#0284c7">GROWTH</span>
-          </div>
-          <div class="art-body">
-            <h2>Guia prático: como lançar sua track de Afro House no Beatport, Traxsource e Spotify</h2>
-            <p>Metadados, janela de DJ seeding (T-24 a T+4), pitch editorial e erros que derrubam lançamentos independentes.</p>
-            <div class="art-meta"><span>GROWTH</span><span>6 min leitura →</span></div>
-          </div>
-        </a>
-        <a class="art-card" data-cat="HISTÓRIA" data-title="osunlade e a yoruba records: a ponte espiritual que moldou o afro house" href="artigos/osunlade-yoruba-records-legado-spiritual-house.html">
-          <div class="art-thumb">
-            <img src="assets/img/osunlade-yoruba-records-legado-spiritual-house.jpg" alt="Osunlade, fundador da Yoruba Records e pioneiro do Afro House" loading="lazy" />
-            <span class="art-cat" style="background:#c58f36">HISTÓRIA</span>
-          </div>
-          <div class="art-body">
-            <h2>Osunlade e a Yoruba Records: a ponte espiritual que moldou o Afro House</h2>
-            <p>Como o produtor e sacerdote iorubá transformou percussão ancestral e espiritualidade em referência mundial da house music.</p>
-            <div class="art-meta"><span>HISTÓRIA</span><span>4 min leitura →</span></div>
-          </div>
-        </a>
-        <a class="art-card" data-cat="TENDÊNCIAS" data-title="o que é 3-step? a evolução rítmica sul-africana que está conquistando djs" href="artigos/3-step-novo-subgenero-africa-do-sul-afro-house.html">
-          <div class="art-thumb">
-            <img src="assets/img/3-step-novo-subgenero-africa-do-sul-afro-house.jpg" alt="Culoe De Song, DJ e produtor sul-africano" loading="lazy" />
-            <span class="art-cat" style="background:#dc2626">TENDÊNCIAS</span>
-          </div>
-          <div class="art-body">
-            <h2>O que é 3-Step? A evolução rítmica sul-africana que está conquistando DJs</h2>
-            <p>Três batidas sincopadas em vez do 4x4 tradicional: entenda o som que une Afro House, Amapiano e energia de pista.</p>
-            <div class="art-meta"><span>TENDÊNCIAS</span><span>4 min leitura →</span></div>
-          </div>
         </a></div>
-
-    <div class="partner-strip">
-      <div>
-        <span class="partner-tag">PARCERIAS &amp; ENVIOS • AFROHOUSEMUNDO</span>
-        <h3>Quer divulgar seu lançamento, evento ou marca na cena Afro House?</h3>
-        <p>Envio editorial gratuito para artistas independentes ou campanhas Partner com 25% OFF.</p>
+      <div class="scroll-sentinel" id="scroll-sentinel">
+        <div id="sentinel-loading"><span class="spinner-dots"></span><span class="spinner-dots"></span><span class="spinner-dots"></span> Carregando mais conteúdos...</div>
+        <button class="load-more-btn" id="load-more-btn" type="button">Carregar mais conteúdos ↓</button>
       </div>
-      <a class="cta-btn" href="#envios">📝 Abrir Envios &amp; Parcerias ↑</a>
-    </div>
+      <noscript><div style="padding:16px 0;"><a href="artigos/o-que-e-afro-house-historia-raizes-africa-do-sul.html">O que é Afro House? História, raízes na África do Sul e DNA musical</a> <a href="artigos/black-coffee-durban-grammy-madison-square-garden.html">Black Coffee: de Durban ao Grammy e ao Madison Square Garden</a> <a href="artigos/mercado-afro-house-2026-ims-splice-dados-reais.html">Os números reais do boom do Afro House em 2026 (IMS, Splice e Chartmetric)</a> <a href="artigos/alemanha-berlim-maior-mercado-afro-house-keinemusik.html">Como a Alemanha ultrapassou os EUA e Berlim virou epicentro do Afro House</a> <a href="artigos/zakes-bantwini-kasango-osama-hino-afro-house.html">A história de &#x27;Osama&#x27;: como Zakes Bantwini &amp; Kasango criaram um hino geracional</a> <a href="artigos/tomorrowland-2026-palco-melodia-afro-house.html">Tomorrowland 2026 e o primeiro line-up 100% Afro House no palco Melodia</a> <a href="artigos/istambul-tel-aviv-dubai-novo-polo-afro-house.html">Istambul, Tel Aviv e Dubai: o maior polo de Afro House fora de NY e LA</a> <a href="artigos/debate-ia-no-afro-house-caiiro-shimza-etica.html">Inteligência Artificial no Afro House: o debate levantado por Caiiro e Shimza</a> <a href="artigos/amapiano-vs-afro-house-diferencas-bpm-groove.html">Amapiano vs Afro House: entenda as diferenças de BPM, baixo e percussão</a> <a href="artigos/5-pilares-afro-house-global-para-acompanhar-2026.html">5 pilares do Afro House global que todo fã e DJ precisa acompanhar em 2026</a> <a href="artigos/melhores-faixas-afro-house-para-tocar-no-set.html">As melhores faixas de Afro House para salvar no seu próximo set</a> <a href="artigos/da-capo-enoo-napa-culoe-de-song-afro-tech.html">Da Capo, Enoo Napa e Culoe De Song: a força do Afro Tech sul-africano</a> <a href="artigos/afro-house-no-brasil-conexao-diaspora-cenas.html">Afro House no Brasil: a conexão rítmica natural com a diáspora africana</a> <a href="artigos/como-lancar-musica-afro-house-beatport-traxsource-spotify.html">Guia prático: como lançar sua track de Afro House no Beatport, Traxsource e Spotify</a> <a href="artigos/osunlade-yoruba-records-legado-spiritual-house.html">Osunlade e a Yoruba Records: a ponte espiritual que moldou o Afro House</a> <a href="artigos/3-step-novo-subgenero-africa-do-sul-afro-house.html">O que é 3-Step? A evolução rítmica sul-africana que está conquistando DJs</a> </div></noscript>
+    </section>
   </main>
   
   <section class="news-bar" id="newsletter">
@@ -513,20 +400,97 @@ footer a:hover { color: var(--amber); }
     </div>
   </footer>
   <script>
-    const cards = Array.from(document.querySelectorAll('.art-card'));
+    const FEED_ITEMS = [{"type": "article", "title": "O que é Afro House? História, raízes na África do Sul e DNA musical", "excerpt": "Entenda como o Afro House nasceu nas pistas de Joanesburgo, Soweto e Durban nos anos 80 e 90 e conquistou o planeta.", "category": "HISTÓRIA", "accent": "#ea580c", "img": "assets/img/o-que-e-afro-house-historia-raizes-africa-do-sul.jpg", "alt": "Oskido, um dos pioneiros do Afro House na África do Sul", "url": "artigos/o-que-e-afro-house-historia-raizes-africa-do-sul.html", "external": false, "meta_right": "6 min leitura →"}, {"type": "article", "title": "Black Coffee: de Durban ao Grammy e ao Madison Square Garden", "excerpt": "A trajetória de Nkosinathi Maphumulo e como o álbum Subconsciously abriu as portas das arenas globais para o Afro House.", "category": "ARTISTAS", "accent": "#c58f36", "img": "assets/img/black-coffee-durban-grammy-madison-square-garden.jpg", "alt": "Black Coffee, DJ e produtor sul-africano vencedor do Grammy", "url": "artigos/black-coffee-durban-grammy-madison-square-garden.html", "external": false, "meta_right": "5 min leitura →"}, {"type": "article", "title": "Os números reais do boom do Afro House em 2026 (IMS, Splice e Chartmetric)", "excerpt": "Mercado eletrônico em US$ 15,1 bilhões e alta de +778% em samples de Afro House: os dados auditados que explicam a virada.", "category": "INDÚSTRIA", "accent": "#dc2626", "img": "assets/img/mercado-afro-house-2026-ims-splice-dados-reais.jpg", "alt": "Coletivo Keinemusik, referência do Afro House em Berlim", "url": "artigos/mercado-afro-house-2026-ims-splice-dados-reais.html", "external": false, "meta_right": "6 min leitura →"}, {"type": "article", "title": "Como a Alemanha ultrapassou os EUA e Berlim virou epicentro do Afro House", "excerpt": "O paralelo entre Berlim nos anos 2020 e o Detroit Techno nos anos 90 — e o papel do coletivo Keinemusik nessa virada.", "category": "CENA GLOBAL", "accent": "#0284c7", "img": "assets/img/alemanha-berlim-maior-mercado-afro-house-keinemusik.jpg", "alt": "Rampa, integrante do coletivo Keinemusik em Berlim", "url": "artigos/alemanha-berlim-maior-mercado-afro-house-keinemusik.html", "external": false, "meta_right": "5 min leitura →"}, {"type": "article", "title": "A história de 'Osama': como Zakes Bantwini & Kasango criaram um hino geracional", "excerpt": "4x Platina na África do Sul e presença fixa nas pistas do mundo inteiro: por que 'Osama' redefiniu o impacto emocional do Afro House.", "category": "MÚSICA", "accent": "#d97706", "img": "assets/img/zakes-bantwini-kasango-osama-hino-afro-house.jpg", "alt": "Capa do single Osama de Zakes Bantwini e Kasango", "url": "artigos/zakes-bantwini-kasango-osama-hino-afro-house.html", "external": false, "meta_right": "4 min leitura →"}, {"type": "article", "title": "Tomorrowland 2026 e o primeiro line-up 100% Afro House no palco Melodia", "excerpt": "O significado histórico da curadoria dedicada ao Afro House no palco Melodia e o que isso sinaliza para os festivais globais.", "category": "FESTIVAIS", "accent": "#ea580c", "img": "assets/img/tomorrowland-2026-palco-melodia-afro-house.jpg", "alt": "Themba, DJ e produtor sul-africano de Afro House", "url": "artigos/tomorrowland-2026-palco-melodia-afro-house.html", "external": false, "meta_right": "4 min leitura →"}, {"type": "article", "title": "Istambul, Tel Aviv e Dubai: o maior polo de Afro House fora de NY e LA", "excerpt": "Por que o eixo Oriente Médio–Mediterrâneo se tornou decisivo para turnês, beach clubs e novos produtores do gênero.", "category": "CENA GLOBAL", "accent": "#0f766e", "img": "assets/img/istambul-tel-aviv-dubai-novo-polo-afro-house.jpg", "alt": "Francis Mercier, DJ e produtor internacional de Afro House", "url": "artigos/istambul-tel-aviv-dubai-novo-polo-afro-house.html", "external": false, "meta_right": "5 min leitura →"}, {"type": "article", "title": "Inteligência Artificial no Afro House: o debate levantado por Caiiro e Shimza", "excerpt": "Entre o uso criativo de vocais gerados por IA e a denúncia de artistas falsos que copiam trechos de Instagram.", "category": "INDÚSTRIA", "accent": "#7c3aed", "img": "assets/img/debate-ia-no-afro-house-caiiro-shimza-etica.jpg", "alt": "Caiiro, produtor sul-africano de Afro House", "url": "artigos/debate-ia-no-afro-house-caiiro-shimza-etica.html", "external": false, "meta_right": "5 min leitura →"}, {"type": "article", "title": "Amapiano vs Afro House: entenda as diferenças de BPM, baixo e percussão", "excerpt": "Os dois gigantes sul-africanos dividem raízes e pistas, mas têm estruturas rítmicas distintas. Saiba como diferenciá-los.", "category": "EDUCACIONAL", "accent": "#16a34a", "img": "assets/img/amapiano-vs-afro-house-diferencas-bpm-groove.jpg", "alt": "Kabza De Small, um dos maiores nomes do Amapiano", "url": "artigos/amapiano-vs-afro-house-diferencas-bpm-groove.html", "external": false, "meta_right": "5 min leitura →"}, {"type": "article", "title": "5 pilares do Afro House global que todo fã e DJ precisa acompanhar em 2026", "excerpt": "De Black Coffee e Keinemusik a Zakes Bantwini, Caiiro e Shimza: o mapa essencial para entender o som atual.", "category": "CHART ROOM", "accent": "#c58f36", "img": "assets/img/5-pilares-afro-house-global-para-acompanhar-2026.jpg", "alt": "Shimza, DJ, produtor e fundador da Kunye Records", "url": "artigos/5-pilares-afro-house-global-para-acompanhar-2026.html", "external": false, "meta_right": "5 min leitura →"}, {"type": "article", "title": "As melhores faixas de Afro House para salvar no seu próximo set", "excerpt": "Seleção curada a partir do Beatport, Traxsource e clássicos modernos que funcionam do warm-up ao peak time.", "category": "PLAYLISTS", "accent": "#ea580c", "img": "assets/img/melhores-faixas-afro-house-para-tocar-no-set.jpg", "alt": "Capa do single Drive de Black Coffee e David Guetta", "url": "artigos/melhores-faixas-afro-house-para-tocar-no-set.html", "external": false, "meta_right": "4 min leitura →"}, {"type": "article", "title": "Da Capo, Enoo Napa e Culoe De Song: a força do Afro Tech sul-africano", "excerpt": "Mais sombrio, percussivo e futurista: conheça a escola Afro Tech que hipnotiza pistas de clubes pelo mundo.", "category": "ARTISTAS", "accent": "#b45309", "img": "assets/img/da-capo-enoo-napa-culoe-de-song-afro-tech.jpg", "alt": "Da Capo, produtor sul-africano referência no Afro Tech", "url": "artigos/da-capo-enoo-napa-culoe-de-song-afro-tech.html", "external": false, "meta_right": "5 min leitura →"}, {"type": "article", "title": "Afro House no Brasil: a conexão rítmica natural com a diáspora africana", "excerpt": "De São Paulo e Rio à Bahia e Minas Gerais: por que o público e os produtores brasileiros abraçaram o Afro House.", "category": "CENA GLOBAL", "accent": "#16a34a", "img": "assets/img/afro-house-no-brasil-conexao-diaspora-cenas.jpg", "alt": "Hugel, DJ e produtor com forte conexão com a cena latina e brasileira", "url": "artigos/afro-house-no-brasil-conexao-diaspora-cenas.html", "external": false, "meta_right": "5 min leitura →"}, {"type": "article", "title": "Guia prático: como lançar sua track de Afro House no Beatport, Traxsource e Spotify", "excerpt": "Metadados, janela de DJ seeding (T-24 a T+4), pitch editorial e erros que derrubam lançamentos independentes.", "category": "GROWTH", "accent": "#0284c7", "img": "assets/img/como-lancar-musica-afro-house-beatport-traxsource-spotify.jpg", "alt": "Enoo Napa, produtor sul-africano de Afro House e Afro Tech", "url": "artigos/como-lancar-musica-afro-house-beatport-traxsource-spotify.html", "external": false, "meta_right": "6 min leitura →"}, {"type": "article", "title": "Osunlade e a Yoruba Records: a ponte espiritual que moldou o Afro House", "excerpt": "Como o produtor e sacerdote iorubá transformou percussão ancestral e espiritualidade em referência mundial da house music.", "category": "HISTÓRIA", "accent": "#c58f36", "img": "assets/img/osunlade-yoruba-records-legado-spiritual-house.jpg", "alt": "Osunlade, fundador da Yoruba Records e pioneiro do Afro House", "url": "artigos/osunlade-yoruba-records-legado-spiritual-house.html", "external": false, "meta_right": "4 min leitura →"}, {"type": "article", "title": "O que é 3-Step? A evolução rítmica sul-africana que está conquistando DJs", "excerpt": "Três batidas sincopadas em vez do 4x4 tradicional: entenda o som que une Afro House, Amapiano e energia de pista.", "category": "TENDÊNCIAS", "accent": "#dc2626", "img": "assets/img/3-step-novo-subgenero-africa-do-sul-afro-house.jpg", "alt": "Culoe De Song, DJ e produtor sul-africano", "url": "artigos/3-step-novo-subgenero-africa-do-sul-afro-house.html", "external": false, "meta_right": "4 min leitura →"}, {"type": "radar", "title": "Black Coffee plays private set at Ye and Bianca Censori’s anniversary", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: We Rave You (CORE • AFRO HOUSE).", "category": "RADAR GLOBAL", "accent": "#0f766e", "img": "assets/img/o-que-e-afro-house-historia-raizes-africa-do-sul.jpg", "alt": "Black Coffee plays private set at Ye and Bianca Censori’s anniversary", "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQc2RyUFhua3dzNFdoMDFyRzB3azFRZEEzcXBnYnQzNGV2T19pRFZpRFpyVFNNVFpkQnR5ZEVCNTU4WmlyWFJyb21QYjEtcktoa1V3dWloMll1ZndIa0ZsSTk5cGxRRFVqSVpJd3dJNFhrbFZkVjlFRHd3cWwwa29CS0RqUnRHOEtCNlpRdlFadVNfUVZ6dnhlOXFQQVZVMXAy?oc=5", "external": true, "meta_right": "We Rave You ↗"}, {"type": "radar", "title": "Black Coffee To Headline ‘THIS IS ME’ In Lagos This December", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: Complex (CORE • AFRO HOUSE).", "category": "RADAR GLOBAL", "accent": "#0f766e", "img": "assets/img/black-coffee-durban-grammy-madison-square-garden.jpg", "alt": "Black Coffee To Headline ‘THIS IS ME’ In Lagos This December", "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPLUNFcFo2UmJXS0wzc1NrZmFYVzU5ZjJBTEZLS3Bha0JnUndQUEJ1VXZobnNTOVNuLXp1bktodlp6dGlIYWl6aWx1WUlnV3VXdzdPRWh5SlBGNDZXZ09IcFhYVXVWUzl1ODRyV2NQOHZmekpZVzJSa2FlY09VYXpaaC04eVJqRHB5WFE?oc=5", "external": true, "meta_right": "Complex ↗"}, {"type": "radar", "title": "Blanka Mazimela Returns to Get Physical Music with Mamela EP", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: Beatportal (DISCOVER • RELEASES).", "category": "RADAR GLOBAL", "accent": "#0f766e", "img": "assets/img/mercado-afro-house-2026-ims-splice-dados-reais.jpg", "alt": "Blanka Mazimela Returns to Get Physical Music with Mamela EP", "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPTnRHWW5Oa0Q4ZDRmYzRNdkVpY0ZvSG9peHJGTXM3MkVxanp2WFhxS2JveDFQUm1yVTJMclFhWVpjNEhEejRRV2tJcENYQVBxb0lOcXdid040Q3c2cFhta3U0SUtvdEQzdDFwQUI5SVNPalFFQ0pNQk5GdVIyd0RzaUxWV1gzUWdKQnZUWkxRTVJ5Sk1RVWE4NDhDd1FaWHZRNndrbFNpZw?oc=5", "external": true, "meta_right": "Beatportal ↗"}, {"type": "radar", "title": "SA: Bucie to release new Afro-house single on 19 November", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: Music In Africa (DISCOVER • RELEASES).", "category": "RADAR GLOBAL", "accent": "#0f766e", "img": "assets/img/alemanha-berlim-maior-mercado-afro-house-keinemusik.jpg", "alt": "SA: Bucie to release new Afro-house single on 19 November", "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNNjZCWGdySUdEazFubmFnd2ZGZ2RRTWlTZEtBM2VhX3cxaFdfVzZCdVZRcGpuUnIzLUktUXJBd0F6cWg5WFVweE5RQ0N5S3RSYUdUN1BpWVgxdUV3WXhnVnh1dUNfRGtyMkxWVFVXS3NMUUdadGotRWc0V3JDdjZsTk9ibFh4RVFGcjRaNFNkM0ZsM0N4N3FF?oc=5", "external": true, "meta_right": "Music In Africa ↗"}, {"type": "radar", "title": "Kitty Amor on Keeping Afro House Rooted as It Goes Global [Q&A]", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: Beatportal (LIVE / NOW • FESTIVALS).", "category": "RADAR GLOBAL", "accent": "#0f766e", "img": "assets/img/5-pilares-afro-house-global-para-acompanhar-2026.jpg", "alt": "Kitty Amor on Keeping Afro House Rooted as It Goes Global [Q&A]", "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPd29EQ0M4VHU1Y1o0UWNFQnl0VzVwZk1mQzRwYmJxSmJ3VlFKSm90Uk4zQVdQT2JyeUFtSFhvS01Da1ZMQmMwRjZvdWxDc0RyWHFiV2NsNVpfYUpWTDhXblRDMnh3QkxranQzRTdHQ2kzcGZReEpnQnR4eGRHeGRtdTU5OEprcDBEcEFJNTRpRjREb014N0hOTnlFNmg2dGVjTHM3Q19wOG4?oc=5", "external": true, "meta_right": "Beatportal ↗"}, {"type": "radar", "title": "SA: Zakes Bantwini collaborates with Sunglass Hut on exclusive three-track vinyl release", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: Music In Africa (SCENE • AFRICA & DIASPORA).", "category": "RADAR GLOBAL", "accent": "#0f766e", "img": "assets/img/tomorrowland-2026-palco-melodia-afro-house.jpg", "alt": "SA: Zakes Bantwini collaborates with Sunglass Hut on exclusive three-track vinyl release", "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPVHNEZnZTZDYzNFI0UjR0a0tmSU5sRl9qT3lLRWl6MWpQRkFDYTU0SU5JY2U1aEM5cmFZRy1fcUg4bHhySy1hS1pWMW1TTDA4dXA5RXoyZGZxNlNEY2tBWDNWSmdRSTNNNXVqTDIyYXZSYlNJZnF6YTd1UEhIOFNLeWhjRDVNUkNzOEt0eVdvY1AyV0hpZWlVdTdOUjJFNmpuQ3BJaFp6UGdMeHNLLTlfQ25veVBKSmViOVVMYy1MS08?oc=5", "external": true, "meta_right": "Music In Africa ↗"}, {"type": "radar", "title": "Songs from African Artists You Must Hear This Week", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: OkayAfrica (SCENE • AFRICA & DIASPORA).", "category": "RADAR GLOBAL", "accent": "#0f766e", "img": "assets/img/istambul-tel-aviv-dubai-novo-polo-afro-house.jpg", "alt": "Songs from African Artists You Must Hear This Week", "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPblFEZG1HaGRUQ0JkMDkyMmNVdzFUbTkyckxUNURmNWJ3eUktZExieG9va1htOXpPRDRYUXVqQ0pXNUw4YkYzSF9OdlNqRGRKajcwSno2ODN6a0ZuUE95YjQ0dkFydmdjTWpPTVk0UTVvcDdkN0Q4dXFUMDVoeklra3FvbGZIYzZkVXZyYmtR?oc=5", "external": true, "meta_right": "OkayAfrica ↗"}, {"type": "radar", "title": "How Is Germany Becoming A New Hub For Afro House Music", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: How Music Charts (CORE • AFRO HOUSE).", "category": "RADAR GLOBAL", "accent": "#b45309", "img": "assets/img/alemanha-berlim-maior-mercado-afro-house-keinemusik.jpg", "alt": "How Is Germany Becoming A New Hub For Afro House Music", "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxObmRoQWcwVDJCaTNwaHVFWVlQNnBERWU4QUtaX05HeHE5V2FyTXhJOWxvYzUwbTlyMkZqODZpbngzbXNpTy1fV2RYMmIzeVBOeUtpbGtIbUVFMjc4Tmd2Z2llT0xyNTY4UGV6alNCOWFVcUVEOXFvVkw2eFgzVHdQUFJRVVZ6aHNjZ3ln?oc=5", "external": true, "meta_right": "How Music Charts ↗"}, {"type": "radar", "title": "Black Coffee @ Buda Castle | Music in Budapest", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: Time Out Worldwide (CORE • AFRO HOUSE).", "category": "RADAR GLOBAL", "accent": "#b45309", "img": "assets/img/amapiano-vs-afro-house-diferencas-bpm-groove.jpg", "alt": "Black Coffee @ Buda Castle | Music in Budapest", "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5EeGMtWHh5RGNqRTNITGhGUWZ5YzI3UElqTGNNZVl2UzdCRVdvSWR0UTlPdUh4VlhvZUR3SWwxeTdDblZNZUViTVl6Q2xGM0owakM4NmRVN3d1N1Q3VmRuOS05cS1pejQtSXpfSWhYeGs?oc=5", "external": true, "meta_right": "Time Out Worldwide ↗"}, {"type": "radar", "title": "Get Yourself A Black Coffee And Twende Open Air", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: Capital FM Africa (CORE • AFRO HOUSE).", "category": "RADAR GLOBAL", "accent": "#b45309", "img": "assets/img/5-pilares-afro-house-global-para-acompanhar-2026.jpg", "alt": "Get Yourself A Black Coffee And Twende Open Air", "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE13THBzc3BrdVg0M01iUTJkOVZhbVlINlAxQ3I4V2hIazdyclZaV3N1RDlTQ2xKbWxRRUFPdWcwbUdXWDFJTm5qcWl2T3Y3SmJ6M19VOHlFRllodzhydWdxWUJQUjl5U1puQ2pYM1EtTlJ1ZHJSUFcwUG1JV3Bidw?oc=5", "external": true, "meta_right": "Capital FM Africa ↗"}, {"type": "radar", "title": "Black Coffee Is Bringing An Afro-House Orchestra Experience To London’s O2", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: Yahoo (CORE • AFRO HOUSE).", "category": "RADAR GLOBAL", "accent": "#b45309", "img": "assets/img/melhores-faixas-afro-house-para-tocar-no-set.jpg", "alt": "Black Coffee Is Bringing An Afro-House Orchestra Experience To London’s O2", "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNakhqQ2VhV2VtbG10RWtqS3lyR0RYZkpNaTIzVlczc0xHbEZ4MkxFWlNxU0pGUE0ta3BRekdMY2xwMW1GcE9CeFJHRDlBNVlzMEl3WFNaeFYxekM5U1V1RWVISGk2MWhabEhid3FvYjBhcEMwVTRyZWJZVDFIUXJVYTdMd2hHUkIxYmhsNkxNTDQzMWVseGMyR2N3QWZLMFU?oc=5", "external": true, "meta_right": "Yahoo ↗"}, {"type": "radar", "title": "Fairplay & Roo Drop Breezy Arabic Afro-House Cut ‘Al Jaw’", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: SceneNoise (CORE • AFRO HOUSE).", "category": "RADAR GLOBAL", "accent": "#b45309", "img": "assets/img/da-capo-enoo-napa-culoe-de-song-afro-tech.jpg", "alt": "Fairplay & Roo Drop Breezy Arabic Afro-House Cut ‘Al Jaw’", "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPMWd4R1dmQzFRMV9RTEc5VmwxZmV0Wk84UC1vU01JRjAyVGo3MzJOaDJOSEgzZnA0a3JQTkVab2FIcXpoWWlmQUpSTXdIVmhOdHZKRkNlME15TFBzLUlwN1M1RGpPaGdXdk9jMmZlRWtVR0lpQnZPeG45N0lCeU12QmY5djlkR3BmcU1QcGJ4cw?oc=5", "external": true, "meta_right": "SceneNoise ↗"}, {"type": "radar", "title": "Fusion teams up with Jammer to release new afro-house single ‘Kilometer’ via Mas Tiempo", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: Mixtape Madness (DISCOVER • RELEASES).", "category": "RADAR GLOBAL", "accent": "#b45309", "img": "assets/img/afro-house-no-brasil-conexao-diaspora-cenas.jpg", "alt": "Fusion teams up with Jammer to release new afro-house single ‘Kilometer’ via Mas Tiempo", "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOTHd2TUp4b1VRTTZJbndEQXR2R1FVMmFwbWRQTFE2TURBbTRJYkRpZVZJSnR5ZW53SjBYRVl3WGZSSF8tUmlXRVNpblFHVDYwNmtCSDhIeUlhTnRPUGhPbXcxUmdhYlY0MlFfRURCSWJrQUR4UjgzRS1BSHJCZEJTcXdSNGhvajRxelVMUVY1aXc5ZUhkdjdEZUNVT3MycXFhS0YwbHVpQ21aQTJPbXdLZlA0OVMzaFQ0ejBFSG9GQjJPbFBrUzVv?oc=5", "external": true, "meta_right": "Mixtape Madness ↗"}, {"type": "radar", "title": "Shoba & Atmos Blaq - 'Picture Perfect (Original)' Official Audio", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: stupidDOPE (DISCOVER • RELEASES).", "category": "RADAR GLOBAL", "accent": "#b45309", "img": "assets/img/como-lancar-musica-afro-house-beatport-traxsource-spotify.jpg", "alt": "Shoba & Atmos Blaq - 'Picture Perfect (Original)' Official Audio", "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZUYwRFVaMmU1VTNLbk9saFlEX0dZcVF5RzRJczNuRmxHV2JHdndLZThVUEwxOVpDR1dXOXdzU01TVU8taTZ5Tm0yeXY5dVdZb2Jobi1TUncwMFJaZkg1MlZ6QW5vS09FS3VtMjVvQ2xKeXJYM1czYjNIdW5OOHdGbUZWLUZta2JHN3N6OXJmbnJxSGNudjNFRGJGaW9XSDFweTJpZUN1RHhQUVE?oc=5", "external": true, "meta_right": "stupidDOPE ↗"}, {"type": "radar", "title": "Juliet Ariel and Karim Naas Join Forces on Hypnotic New Afro House Single ‘11:11’", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: PLAYY. Magazine (DISCOVER • RELEASES).", "category": "RADAR GLOBAL", "accent": "#b45309", "img": "assets/img/osunlade-yoruba-records-legado-spiritual-house.jpg", "alt": "Juliet Ariel and Karim Naas Join Forces on Hypnotic New Afro House Single ‘11:11’", "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNQU9fY3RnclZoQkVwS1J2aW5rYzAtN0MxWVVFQWN2aWN0TmFVT1hXa1Rva1hLdDVIcEFjSmljUkRKUVVTcWtRQ1ZMb05SQ05zZVRESXRYNV91TWtDOVUwU2hoNGlfWmVXVG5hNnN4NngwNkcwY0czZUYxTFFjUXpmNkVCSjJhR3E5M3Y4b1dXd3kxRjQ1dTQzUThVTGdXdjl0OU9CTGpKYnFtYUk?oc=5", "external": true, "meta_right": "PLAYY. Magazine ↗"}, {"type": "radar", "title": "Audio Paak Returns With New Afro House Single ‘Fire’", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: EDM House Network (DISCOVER • RELEASES).", "category": "RADAR GLOBAL", "accent": "#b45309", "img": "assets/img/3-step-novo-subgenero-africa-do-sul-afro-house.jpg", "alt": "Audio Paak Returns With New Afro House Single ‘Fire’", "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPbnVlaVJhYzE4T29nNWtDQjVtODY1TTh4U3drLVd4QnJQUU1uQUZIY2J0MnhrVWNtdlhnbHk5ZHFic1JkQ3hpRDZaN2d3ODh6Z096ek9MeldSeGNkekR2U3JmS0lhVG1sajlwS1N0d28xSHVOaU16Vk4wdDBSQmpCUlE1QkQyUQ?oc=5", "external": true, "meta_right": "EDM House Network ↗"}, {"type": "radar", "title": "Prince Kaybee Teams Up With Ben September On New Single ‘Veliry’", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: Your EDM (DISCOVER • RELEASES).", "category": "RADAR GLOBAL", "accent": "#b45309", "img": "assets/img/o-que-e-afro-house-historia-raizes-africa-do-sul.jpg", "alt": "Prince Kaybee Teams Up With Ben September On New Single ‘Veliry’", "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQRXVUMlF4QWhOQ1U2Zzc1ZktwR2p1NlplVUhrWU1wMm9VQTFpOG51QnowNkk5cHhBNnYzREhpYTlWdkc1YUZQcktUMnhTRnZvTWJoN2l4OVphOXBsbmIzSE5pcnpJWXp2d2NMMDdYb3pPa1g4TEcwRUNKTldyZUpzMVdZY01jNEJLMnJKWG9hVU5sdDdUMktzTXRCMlRHX2s?oc=5", "external": true, "meta_right": "Your EDM ↗"}, {"type": "radar", "title": "Ibiza Insiders' Guide: Afro House", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: Ibiza Spotlight (LIVE / NOW • FESTIVALS).", "category": "RADAR GLOBAL", "accent": "#b45309", "img": "assets/img/black-coffee-durban-grammy-madison-square-garden.jpg", "alt": "Ibiza Insiders' Guide: Afro House", "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPOGpFOFk0M0dDUTdSOEVCMDhUR2RXd3haS2J0aUlBcnR2Z2N4bFFQQ0VBMElFNlJHZER2UTJjNVpGWXgyX2JWTnJ3dW1mNzJ6NTRQVVpnWFFmcEZJY3Yyc0ZKSXdac1BGcW5JTy0yNDNVZG5KeUpqTXlUN3NING1TWFlGMDhDdTA?oc=5", "external": true, "meta_right": "Ibiza Spotlight ↗"}, {"type": "radar", "title": "NoThankYou almost scrapped “Sambei.” Now, it’s a certified afro-house hit", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: Miami New Times (LIVE / NOW • FESTIVALS).", "category": "RADAR GLOBAL", "accent": "#b45309", "img": "assets/img/mercado-afro-house-2026-ims-splice-dados-reais.jpg", "alt": "NoThankYou almost scrapped “Sambei.” Now, it’s a certified afro-house hit", "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQeEJaQWtUak10WWRtcUFxRHpDdThnemZXbnpvNjZ3Qnk2Yk9VcFJzMTdLcGlTek5QQVBreDBrZFJJcDlTUTh5QUo4SmhublpTejVzZWdpZ3FjOFZxZ1RJUnhWWHl3U256eUNKRU1OUEtQVVBOZDVwbmVhaE50WjI3Wjh1Z1RjZU5iMGs5LXdIMFpKTFN4RU1kTlh0TllLcXBIbjVjaUFaV3Q2N0JlVUN1QS1CNUc?oc=5", "external": true, "meta_right": "Miami New Times ↗"}, {"type": "radar", "title": "ERAN, Aycond & NOTHANKYOU Hit No. 1 on Beatport Afro House Chart With ‘Sambei’", "excerpt": "Cobertura monitorada pelo Radar AfroHouseMundo • Fonte: EDM House Network (LIVE / NOW • FESTIVALS).", "category": "RADAR GLOBAL", "accent": "#b45309", "img": "assets/img/alemanha-berlim-maior-mercado-afro-house-keinemusik.jpg", "alt": "ERAN, Aycond & NOTHANKYOU Hit No. 1 on Beatport Afro House Chart With ‘Sambei’", "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPbXprYUxRdmgzTTRJVU40VC1rU3lJSUtHSkFfQXFMeGRQLXJRa3ZXM1h6WG5TUllLZVVDMklQMmpwdHpuMUo3OUJ0ZHZQdVJtV3A3aG8wOVFHNXF4SWdnTVQ2M3dTaUtlWXhmN1RnTVlOV3hkWndvNUhFWmp3ekE2NUFKNkl2TUl0dndyeHhLRXRCTFQtUndERS13aTI0TkxEdkYw?oc=5", "external": true, "meta_right": "EDM House Network ↗"}];
+    const BATCH_SIZE = 6;
+    let activeFilter = 'TODOS';
+    let searchQuery = '';
+    let filtered = [...FEED_ITEMS];
+    let renderedCount = 0;
+
+    const grid = document.getElementById('mag-grid');
+    const counter = document.getElementById('feed-counter');
+    const sentinel = document.getElementById('scroll-sentinel');
+    const loadingEl = document.getElementById('sentinel-loading');
+    const loadBtn = document.getElementById('load-more-btn');
+
+    function esc(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function cardMarkup(item) {
+      const ext = item.external ? ' target="_blank" rel="noopener"' : '';
+      return `<a class="art-card reveal" data-cat="${esc(item.category)}" href="${esc(item.url)}"${ext}>
+        <div class="art-thumb">
+          <img src="${esc(item.img)}" alt="${esc(item.alt)}" loading="lazy" />
+          <span class="art-cat" style="background:${item.accent}">${esc(item.category)}</span>
+        </div>
+        <div class="art-body">
+          <h2>${esc(item.title)}</h2>
+          <p>${esc(item.excerpt)}</p>
+          <div class="art-meta"><span>${esc(item.category)}</span><span>${esc(item.meta_right)}</span></div>
+        </div>
+      </a>`;
+    }
+
+    function updateStatus() {
+      counter.textContent = `Exibindo ${renderedCount} de ${filtered.length} conteúdos`;
+      if (renderedCount >= filtered.length) {
+        loadingEl.textContent = filtered.length ? '✅ Você chegou ao fim desta seleção — mude a categoria acima para explorar mais!' : 'Nenhum conteúdo encontrado para essa busca.';
+        loadBtn.style.display = 'none';
+      } else {
+        loadingEl.innerHTML = '<span class="spinner-dots"></span><span class="spinner-dots"></span><span class="spinner-dots"></span> Role para carregar mais...';
+        loadBtn.style.display = 'inline-block';
+      }
+    }
+
+    function loadNextBatch() {
+      if (renderedCount >= filtered.length) return;
+      const slice = filtered.slice(renderedCount, renderedCount + BATCH_SIZE);
+      grid.insertAdjacentHTML('beforeend', slice.map(cardMarkup).join(''));
+      renderedCount += slice.length;
+      updateStatus();
+    }
+
+    function resetFeed() {
+      filtered = FEED_ITEMS.filter(item => {
+        const matchCat = (activeFilter === 'TODOS' || item.category === activeFilter);
+        const q = searchQuery;
+        const matchQ = !q || item.title.toLowerCase().includes(q) || item.excerpt.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      grid.innerHTML = '';
+      renderedCount = 0;
+      loadNextBatch();
+    }
+
+    // Initial hydration (already rendered 6 server-side)
+    renderedCount = Math.min(BATCH_SIZE, filtered.length);
+    updateStatus();
+
+    // True Infinite Scroll via IntersectionObserver
+    const io = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting && renderedCount < filtered.length) {
+        setTimeout(loadNextBatch, 180);
+      }
+    }, { rootMargin: '260px' });
+    io.observe(sentinel);
+    loadBtn.addEventListener('click', loadNextBatch);
+
     document.querySelectorAll('.cat-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        const f = btn.dataset.filter;
-        cards.forEach(c => c.style.display = (f === 'TODOS' || c.dataset.cat === f) ? 'flex' : 'none');
+        activeFilter = btn.dataset.filter;
+        resetFeed();
       });
     });
+
     const inp = document.getElementById('site-search');
     if (inp) inp.addEventListener('input', () => {
-      const q = inp.value.trim().toLowerCase();
-      cards.forEach(c => c.style.display = (!q || c.dataset.title.includes(q) || c.dataset.cat.toLowerCase().includes(q)) ? 'flex' : 'none');
+      searchQuery = inp.value.trim().toLowerCase();
+      resetFeed();
     });
+
     function switchEmbed(url, btn) {
       document.querySelectorAll('.etab').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
