@@ -184,6 +184,12 @@ section[id], div[id] { scroll-margin-top: 76px; }
 .editorial-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .editorial-pills a { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); color: #faf5ef; text-decoration: none; font-size: 12px; font-weight: 700; padding: 8px 13px; border-radius: 8px; }
 .editorial-pills a:hover { border-color: var(--amber); color: var(--amber); }
+.plat-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.plat-tab { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); color: #e7e5e4; padding: 7px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800; cursor: pointer; transition: .15s; }
+.plat-tab.active, .plat-tab:hover { background: var(--amber); color: #111; border-color: var(--amber); }
+.social-foot-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.social-foot-row a { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); color: #e7e5e4; font-size: 11.5px; font-weight: 700; padding: 6px 11px; border-radius: 999px; text-decoration: none; }
+.social-foot-row a:hover { border-color: var(--amber); color: var(--amber); }
 
 .sec-banner { background: var(--green); color: #fff; text-align: center; padding: 11px 16px; font-weight: 900; font-size: 13.5px; letter-spacing: .16em; text-transform: uppercase; border-radius: 5px; margin-bottom: 20px; }
 .filter-strip { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 22px; }
@@ -536,21 +542,29 @@ footer a:hover { color: var(--amber); }
         </a></div>
     </section>
 
-    <!-- 2. MISSION + LIVE EMBEDDED SPOTIFY PLAYLIST -->
+    <!-- 2. MISSION + MULTI-PLATFORM LIVE MUSIC PREVIEWS (SPOTIFY, DEEZER, SOUNDCLOUD, YOUTUBE) -->
     <section class="mission-split" id="playlist">
       <div>
-        <div class="mission-kicker">MÍDIA &amp; INTELIGÊNCIA • AFRO HOUSE</div>
+        <div class="mission-kicker">MÍDIA, CURADORIA &amp; PLAYLISTS OFICIAIS</div>
         <h2>Música, Cultura e Negócios do Afro House</h2>
         <p>AfroHouseMundo é uma plataforma independente de mídia e inteligência dedicada à música, cultura e negócios do Afro House e da música eletrônica africana no Brasil e no mundo.</p>
         <div class="editorial-pills">
-          <a href="#feed">📰 Matérias Originais</a>
-          <a href="#radar">⚡ Radar Global</a>
-          <a href="https://open.spotify.com/playlist/4KtSXxHf8Vhma3XwNJyQXT" target="_blank">🎧 Playlist Spotify ↗</a>
-          <a href="#spotlight">✨ Anunciar Spotlight</a>
+          <a href="https://open.spotify.com/playlist/4KtSXxHf8Vhma3XwNJyQXT" target="_blank" rel="noopener">🎧 Spotify ↗</a>
+          <a href="https://www.deezer.com/pt/playlist/15831993761" target="_blank" rel="noopener">🎵 Deezer ↗</a>
+          <a href="https://soundcloud.com/afro-house-mundo" target="_blank" rel="noopener">☁️ SoundCloud ↗</a>
+          <a href="https://www.youtube.com/@AfroHouseMundo" target="_blank" rel="noopener">▶️ YouTube ↗</a>
+          <a href="https://www.instagram.com/afrohousemundo/" target="_blank" rel="noopener">📸 Instagram ↗</a>
+          <a href="https://www.tiktok.com/@afrohousemundo" target="_blank" rel="noopener">🎬 TikTok ↗</a>
         </div>
       </div>
       <div>
-        <iframe class="spotify-embed" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/4KtSXxHf8Vhma3XwNJyQXT?utm_source=generator&theme=0" width="100%" height="232" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Playlist Afro House - Essencial"></iframe>
+        <div class="plat-tabs" role="tablist" aria-label="Escolha o player de áudio">
+          <button class="plat-tab active" type="button" onclick="switchPlayer('https://open.spotify.com/embed/playlist/4KtSXxHf8Vhma3XwNJyQXT?utm_source=generator&theme=0', 352, this)">🎧 Spotify</button>
+          <button class="plat-tab" type="button" onclick="switchPlayer('https://widget.deezer.com/widget/dark/playlist/15831993761', 352, this)">🎵 Deezer</button>
+          <button class="plat-tab" type="button" onclick="switchPlayer('https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/afro-house-mundo&color=%23c58f36&auto_play=false&hide_related=false&show_comments=false&show_user=true&show_reposts=false&show_teaser=true', 352, this)">☁️ SoundCloud</button>
+          <button class="plat-tab" type="button" onclick="switchPlayer('https://www.youtube.com/embed/videoseries?list=PLY8K5ugoJ1I0', 352, this)">▶️ YouTube</button>
+        </div>
+        <iframe id="multi-player-frame" class="spotify-embed" style="border-radius:12px;background:#181512;" src="https://open.spotify.com/embed/playlist/4KtSXxHf8Vhma3XwNJyQXT?utm_source=generator&theme=0" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Player Oficial AfroHouseMundo"></iframe>
       </div>
     </section>
 
@@ -641,32 +655,28 @@ footer a:hover { color: var(--amber); }
         </div>
         <a class="cta-btn" href="https://www.instagram.com/afrohousemundo/" target="_blank" rel="noopener">📸 Seguir @afrohousemundo ↗</a>
       </div>
-      <div class="ig-bridge-grid">
-        <a class="ig-card" href="https://www.instagram.com/afrohousemundo/" target="_blank" rel="noopener">
-          <img src="assets/img/ig_feature_1.jpg" alt="Destaque Instagram Top 8 Mercados Afro House" loading="lazy" />
+      <div class="ig-bridge-grid"><a class="ig-card" href="https://www.instagram.com/afrohousemundo/" target="_blank" rel="noopener">
+          <img src="assets/img/ig_feature_1.jpg" alt="Top 8 Mercados do Afro House em 2026 (IMS + Chartmetric)" loading="lazy" />
           <div class="ig-card-body">
-            <span class="ig-pill">CARROSSEL EM DESTAQUE • INSTAGRAM</span>
+            <span class="ig-pill">CARROSSEL • PRONTO PARA PUBLICAR</span>
             <h3>Top 8 Mercados do Afro House em 2026 (IMS + Chartmetric)</h3>
-            <span class="go">📸 Abrir no Instagram &amp; comentar AFRO ↗</span>
+            <span class="go">📸 Ver perfil @afrohousemundo (link do post entra ao publicar) ↗</span>
           </div>
-        </a>
-        <a class="ig-card" href="https://www.instagram.com/afrohousemundo/" target="_blank" rel="noopener">
-          <img src="assets/img/ig_feature_2.jpg" alt="Destaque Instagram Mapa 3-Step" loading="lazy" />
+        </a><a class="ig-card" href="https://www.instagram.com/afrohousemundo/" target="_blank" rel="noopener">
+          <img src="assets/img/ig_feature_2.jpg" alt="O Que é 3-Step? O Novo Som Sul-Africano Que Dominou as Pistas" loading="lazy" />
           <div class="ig-card-body">
-            <span class="ig-pill">REEL 3D + STORYTELLING • INSTAGRAM</span>
+            <span class="ig-pill">REEL 3D + STORYTELLING • PRONTO PARA PUBLICAR</span>
             <h3>O Que é 3-Step? O Novo Som Sul-Africano Que Dominou as Pistas</h3>
-            <span class="go">📸 Assistir no @afrohousemundo ↗</span>
+            <span class="go">📸 Ver perfil @afrohousemundo (link do post entra ao publicar) ↗</span>
           </div>
-        </a>
-        <a class="ig-card" href="https://www.instagram.com/afrohousemundo/" target="_blank" rel="noopener">
-          <img src="assets/img/ig_feature_3.jpg" alt="Destaque Instagram DNA de Produção" loading="lazy" />
+        </a><a class="ig-card" href="https://www.instagram.com/afrohousemundo/" target="_blank" rel="noopener">
+          <img src="assets/img/ig_feature_3.jpg" alt="Mapa Visual: DNA de Produção Afro House (118–124 BPM)" loading="lazy" />
           <div class="ig-card-body">
-            <span class="ig-pill">GUIA VISUAL • INSTAGRAM</span>
+            <span class="ig-pill">GUIA VISUAL • PRONTO PARA PUBLICAR</span>
             <h3>Mapa Visual: DNA de Produção Afro House (118–124 BPM)</h3>
-            <span class="go">📸 Salvar no @afrohousemundo ↗</span>
+            <span class="go">📸 Ver perfil @afrohousemundo (link do post entra ao publicar) ↗</span>
           </div>
-        </a>
-      </div>
+        </a></div>
     </section>
 
     <!-- 3.5 INTERACTIVE WEEKLY POLL ("VOTAÇÃO DA PISTA") -->
@@ -1111,6 +1121,17 @@ footer a:hover { color: var(--amber); }
       <div>
         <img src="assets/logo_white.png" style="height:52px; margin-bottom:12px;" alt="AfroHouseMundo" />
         <p>AfroHouseMundo é uma plataforma independente de mídia e inteligência dedicada à música, cultura e negócios do Afro House e da música eletrônica africana no Brasil e no mundo.</p>
+        <div class="social-foot-row">
+          <a href="https://www.instagram.com/afrohousemundo/" target="_blank" rel="noopener">Instagram ↗</a>
+          <a href="https://www.tiktok.com/@afrohousemundo" target="_blank" rel="noopener">TikTok ↗</a>
+          <a href="https://www.youtube.com/@AfroHouseMundo" target="_blank" rel="noopener">YouTube ↗</a>
+          <a href="https://open.spotify.com/playlist/4KtSXxHf8Vhma3XwNJyQXT" target="_blank" rel="noopener">Spotify ↗</a>
+          <a href="https://www.deezer.com/pt/playlist/15831993761" target="_blank" rel="noopener">Deezer ↗</a>
+          <a href="https://soundcloud.com/afro-house-mundo" target="_blank" rel="noopener">SoundCloud ↗</a>
+          <a href="https://x.com/afrohousemundo" target="_blank" rel="noopener">X ↗</a>
+          <a href="https://www.facebook.com/profile.php?id=61595169776801" target="_blank" rel="noopener">Facebook ↗</a>
+          <a href="https://www.linkedin.com/company/afro-house-mundo" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
       </div>
       <div>
         <h4>Editorial</h4>
@@ -1425,6 +1446,12 @@ footer a:hover { color: var(--amber); }
       document.getElementById('home-embed-frame').src = url;
       const ext = document.getElementById('embed-ext-link');
       if (ext) ext.href = url;
+    }
+    function switchPlayer(url, h, btn) {
+      document.querySelectorAll('.plat-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = document.getElementById('multi-player-frame');
+      if (f) { f.src = url; f.height = h; }
     }
     function switchEco(id, btn) {
       document.querySelectorAll('.eco-tab').forEach(b => b.classList.remove('active'));
