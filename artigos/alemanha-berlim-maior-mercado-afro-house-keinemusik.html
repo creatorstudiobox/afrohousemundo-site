@@ -91,10 +91,70 @@ section[id], div[id] { scroll-margin-top: 76px; }
 .spinner-dots { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); margin: 0 3px; animation: pulseDot 1s infinite alternate; }
 @keyframes pulseDot { from { opacity: .25; transform: scale(.8); } to { opacity: 1; transform: scale(1.2); } }
 
-/* LIVE MARKET TICKER BAR */
-.ticker { background: var(--dark); color: #e7e5e4; font-size: 12px; font-weight: 700; padding: 9px 20px; border-bottom: 1px solid #26221e; }
-.ticker-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-.ticker strong { color: var(--amber); }
+/* CNN-STYLE LIVE BREAKING NEWS MARQUEE TICKER */
+.cnn-ticker { background: var(--dark); color: #f5f5f4; border-bottom: 1px solid #292524; display: flex; align-items: center; overflow: hidden; height: 38px; position: relative; }
+.cnn-badge { background: #dc2626; color: #fff; font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; padding: 0 14px; height: 100%; display: flex; align-items: center; gap: 7px; flex-shrink: 0; z-index: 5; box-shadow: 4px 0 14px rgba(0,0,0,.45); }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: livePulse 1.2s infinite; }
+@keyframes livePulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.75); } }
+.cnn-track-wrap { overflow: hidden; flex: 1; display: flex; align-items: center; }
+.cnn-track { display: flex; align-items: center; gap: 36px; white-space: nowrap; will-change: transform; animation: cnnMarquee 58s linear infinite; padding-left: 20px; }
+.cnn-ticker:hover .cnn-track, .cnn-ticker:active .cnn-track { animation-play-state: paused; }
+@keyframes cnnMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.cnn-item { color: #e7e5e4; text-decoration: none; font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+.cnn-item:hover { color: var(--amber); }
+.cnn-src { color: var(--amber); font-size: 10.5px; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; }
+.cnn-sep { color: #57534e; }
+
+/* CARD INTERACTIVE ACTION BAR (REACT / SAVE / SHARE) */
+.art-card { background: var(--paper); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
+.art-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,.08); }
+.art-card-link { text-decoration: none; color: inherit; display: flex; flex-direction: column; flex: 1; }
+.card-actions { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 10px 14px; border-top: 1px solid #f0ede4; background: #faf9f5; }
+.act-left { display: flex; gap: 6px; }
+.act-btn { background: #fff; border: 1px solid var(--border); color: #333; padding: 6px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: .15s; min-height: 32px; }
+.act-btn:hover { border-color: #111; color: #111; }
+.act-btn.active { background: #111; color: var(--amber); border-color: #111; }
+.act-btn.share-trig { background: #111; color: #fff; border-color: #111; }
+.act-btn.share-trig:hover { background: var(--green); border-color: var(--green); }
+
+/* INTERACTIVE WEEKLY POLL WIDGET */
+.poll-box { background: linear-gradient(135deg, #12100e 0%, #1c1712 100%); color: #faf5ef; border: 1px solid rgba(197,143,54,.4); border-radius: 14px; padding: 22px 24px; margin-bottom: 28px; }
+.poll-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.poll-kicker { color: var(--amber); font-size: 10.5px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; display: block; }
+.poll-box h3 { font-family: Georgia, serif; font-size: 21px; line-height: 1.25; }
+.poll-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 700px) { .poll-opts { grid-template-columns: 1fr; } }
+.poll-opt { position: relative; overflow: hidden; text-align: left; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); color: #faf5ef; border-radius: 10px; padding: 12px 14px; cursor: pointer; font-size: 13.5px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 10px; transition: .15s; min-height: 46px; }
+.poll-opt:hover { border-color: var(--amber); }
+.poll-opt.voted { border-color: var(--amber); }
+.poll-bar { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(245,158,11,.22); width: 0%; transition: width .55s cubic-bezier(.22,1,.36,1); z-index: 0; }
+.poll-opt span { position: relative; z-index: 1; }
+.poll-pct { color: var(--amber); font-weight: 900; font-size: 12.5px; }
+.poll-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; font-size: 12px; color: #a8a29e; }
+.poll-share-btn { background: #16a34a; color: #fff; text-decoration: none; font-size: 12px; font-weight: 800; padding: 8px 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px; }
+
+/* READING PROGRESS BAR + SHARE POPOVER + TOAST */
+.read-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, #ea580c, #f59e0b); z-index: 100; transition: width .08s linear; }
+.share-modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.62); backdrop-filter: blur(4px); z-index: 120; align-items: center; justify-content: center; padding: 16px; }
+.share-modal-bg.open { display: flex; }
+.share-modal { background: #fff; color: #111; border-radius: 16px; padding: 22px; width: 100%; max-width: 390px; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+.share-modal h4 { font-family: Georgia, serif; font-size: 19px; margin-bottom: 6px; }
+.share-modal p { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; line-height: 1.4; }
+.share-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.share-net { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px; border-radius: 10px; text-decoration: none; font-size: 13px; font-weight: 800; border: none; cursor: pointer; }
+.sn-wa { background: #16a34a; color: #fff; }
+.sn-x { background: #111; color: #fff; }
+.sn-tg { background: #0284c7; color: #fff; }
+.sn-cp { background: #f4f2eb; color: #111; border: 1px solid var(--border); }
+.toast-msg { position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%) translateY(20px); background: #111; color: var(--amber); border: 1px solid rgba(245,158,11,.45); padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 800; opacity: 0; pointer-events: none; transition: .25s; z-index: 150; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ARTICLE SHARE BAR & REACTIONS */
+.art-share-box { background: #faf8f2; border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin: 28px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.art-share-box strong { font-size: 13.5px; color: #111; display: block; margin-bottom: 2px; }
+.art-share-box span { font-size: 12px; color: var(--muted); }
+.share-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.sp-btn { display: inline-flex; align-items: center; gap: 5px; padding: 9px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; text-decoration: none; border: none; cursor: pointer; min-height: 38px; }
 
 .wrap { max-width: 1200px; margin: 28px auto 56px; padding: 0 20px; }
 
@@ -137,8 +197,6 @@ section[id], div[id] { scroll-margin-top: 76px; }
 .mag-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 @media (max-width: 900px) { .mag-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .mag-grid { grid-template-columns: 1fr; } }
-.art-card { background: var(--paper); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; transition: transform .15s, box-shadow .15s; }
-.art-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,.08); }
 .art-thumb { position: relative; aspect-ratio: 1/1; overflow: hidden; background: #141210; }
 .art-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; transition: transform .3s; }
 .art-card:hover .art-thumb img { transform: scale(1.03); }
@@ -277,6 +335,7 @@ footer a:hover { color: var(--amber); }
 </head>
 <body>
   
+  <div class="read-progress" id="read-progress"></div>
   <div id="top"></div>
   <header class="top-strip">
     <div class="top-inner">
@@ -302,10 +361,10 @@ footer a:hover { color: var(--amber); }
       <input type="search" id="mob-site-search" placeholder="Buscar artistas, matérias, dados..." />
     </div>
   </header>
-  <div class="ticker">
-    <div class="ticker-inner">
-      <span>📊 <strong>DADOS 2026:</strong> Mercado Eletrônico em <strong>US$ 15,1B</strong> (IMS 2026) • Samples Afro House <strong>+778%</strong> (Splice) • Alemanha <strong>#1</strong></span>
-      <span>🎧 <a href="https://open.spotify.com/playlist/4KtSXxHf8Vhma3XwNJyQXT" target="_blank" style="color:#fbbf24;text-decoration:none;">Afro House - Essencial (20 Faixas) ↗</a></span>
+  <div class="cnn-ticker" aria-label="Últimas notícias ao vivo">
+    <div class="cnn-badge"><span class="live-dot"></span>AO VIVO</div>
+    <div class="cnn-track-wrap">
+      <div class="cnn-track"><a class="cnn-item" href="/#feed"><span class="cnn-src">DADOS IMS 2026</span> Mercado Eletrônico Global atinge US$ 15,1 Bilhões</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#feed"><span class="cnn-src">SPLICE 2026</span> Samples de Afro House disparam +778% em todo o mundo</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#feed"><span class="cnn-src">CENA GLOBAL</span> Alemanha assume #1 mundial em streaming de Afro House</a><span class="cnn-sep">•</span><a class="cnn-item" href="https://open.spotify.com/playlist/4KtSXxHf8Vhma3XwNJyQXT" target="_blank" rel="noopener"><span class="cnn-src">SPOTIFY</span> Ouça Afro House - Essencial (20 faixas curadas semanalmente)</a><span class="cnn-sep">•</span><a class="cnn-item" href="https://news.google.com/rss/articles/CBMioAFBVV95cUxQc2RyUFhua3dzNFdoMDFyRzB3azFRZEEzcXBnYnQzNGV2T19pRFZpRFpyVFNNVFpkQnR5ZEVCNTU4WmlyWFJyb21QYjEtcktoa1V3dWloMll1ZndIa0ZsSTk5cGxRRFVqSVpJd3dJNFhrbFZkVjlFRHd3cWwwa29CS0RqUnRHOEtCNlpRdlFadVNfUVZ6dnhlOXFQQVZVMXAy?oc=5" target="_blank" rel="noopener"><span class="cnn-src">We Rave You</span> Black Coffee plays private set at Ye and Bianca Censori’s anniversary</a><span class="cnn-sep">•</span><a class="cnn-item" href="https://news.google.com/rss/articles/CBMiigFBVV95cUxPLUNFcFo2UmJXS0wzc1NrZmFYVzU5ZjJBTEZLS3Bha0JnUndQUEJ1VXZobnNTOVNuLXp1bktodlp6dGlIYWl6aWx1WUlnV3VXdzdPRWh5SlBGNDZXZ09IcFhYVXVWUzl1ODRyV2NQOHZmekpZVzJSa2FlY09VYXpaaC04eVJqRHB5WFE?oc=5" target="_blank" rel="noopener"><span class="cnn-src">Complex</span> Black Coffee To Headline ‘THIS IS ME’ In Lagos This December</a><span class="cnn-sep">•</span><a class="cnn-item" href="https://news.google.com/rss/articles/CBMipwFBVV95cUxPTnRHWW5Oa0Q4ZDRmYzRNdkVpY0ZvSG9peHJGTXM3MkVxanp2WFhxS2JveDFQUm1yVTJMclFhWVpjNEhEejRRV2tJcENYQVBxb0lOcXdid040Q3c2cFhta3U0SUtvdEQzdDFwQUI5SVNPalFFQ0pNQk5GdVIyd0RzaUxWV1gzUWdKQnZUWkxRTVJ5Sk1RVWE4NDhDd1FaWHZRNndrbFNpZw?oc=5" target="_blank" rel="noopener"><span class="cnn-src">Beatportal</span> Blanka Mazimela Returns to Get Physical Music with Mamela EP</a><span class="cnn-sep">•</span><a class="cnn-item" href="https://news.google.com/rss/articles/CBMilwFBVV95cUxNNjZCWGdySUdEazFubmFnd2ZGZ2RRTWlTZEtBM2VhX3cxaFdfVzZCdVZRcGpuUnIzLUktUXJBd0F6cWg5WFVweE5RQ0N5S3RSYUdUN1BpWVgxdUV3WXhnVnh1dUNfRGtyMkxWVFVXS3NMUUdadGotRWc0V3JDdjZsTk9ibFh4RVFGcjRaNFNkM0ZsM0N4N3FF?oc=5" target="_blank" rel="noopener"><span class="cnn-src">Music In Africa</span> SA: Bucie to release new Afro-house single on 19 November</a><span class="cnn-sep">•</span><a class="cnn-item" href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxPd29EQ0M4VHU1Y1o0UWNFQnl0VzVwZk1mQzRwYmJxSmJ3VlFKSm90Uk4zQVdQT2JyeUFtSFhvS01Da1ZMQmMwRjZvdWxDc0RyWHFiV2NsNVpfYUpWTDhXblRDMnh3QkxranQzRTdHQ2kzcGZReEpnQnR4eGRHeGRtdTU5OEprcDBEcEFJNTRpRjREb014N0hOTnlFNmg2dGVjTHM3Q19wOG4?oc=5" target="_blank" rel="noopener"><span class="cnn-src">Beatportal</span> Kitty Amor on Keeping Afro House Rooted as It Goes Global [Q&amp;A]</a><span class="cnn-sep">•</span><a class="cnn-item" href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxPVHNEZnZTZDYzNFI0UjR0a0tmSU5sRl9qT3lLRWl6MWpQRkFDYTU0SU5JY2U1aEM5cmFZRy1fcUg4bHhySy1hS1pWMW1TTDA4dXA5RXoyZGZxNlNEY2tBWDNWSmdRSTNNNXVqTDIyYXZSYlNJZnF6YTd1UEhIOFNLeWhjRDVNUkNzOEt0eVdvY1AyV0hpZWlVdTdOUjJFNmpuQ3BJaFp6UGdMeHNLLTlfQ25veVBKSmViOVVMYy1MS08?oc=5" target="_blank" rel="noopener"><span class="cnn-src">Music In Africa</span> SA: Zakes Bantwini collaborates with Sunglass Hut on exclusive three-track vinyl release</a><span class="cnn-sep">•</span><a class="cnn-item" href="https://news.google.com/rss/articles/CBMijgFBVV95cUxPblFEZG1HaGRUQ0JkMDkyMmNVdzFUbTkyckxUNURmNWJ3eUktZExieG9va1htOXpPRDRYUXVqQ0pXNUw4YkYzSF9OdlNqRGRKajcwSno2ODN6a0ZuUE95YjQ0dkFydmdjTWpPTVk0UTVvcDdkN0Q4dXFUMDVoeklra3FvbGZIYzZkVXZyYmtR?oc=5" target="_blank" rel="noopener"><span class="cnn-src">OkayAfrica</span> Songs from African Artists You Must Hear This Week</a><span class="cnn-sep">•</span><a class="cnn-item" href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxObmRoQWcwVDJCaTNwaHVFWVlQNnBERWU4QUtaX05HeHE5V2FyTXhJOWxvYzUwbTlyMkZqODZpbngzbXNpTy1fV2RYMmIzeVBOeUtpbGtIbUVFMjc4Tmd2Z2llT0xyNTY4UGV6alNCOWFVcUVEOXFvVkw2eFgzVHdQUFJRVVZ6aHNjZ3ln?oc=5" target="_blank" rel="noopener"><span class="cnn-src">How Music Charts</span> How Is Germany Becoming A New Hub For Afro House Music</a><span class="cnn-sep">•</span><a class="cnn-item" href="https://news.google.com/rss/articles/CBMicEFVX3lxTE5EeGMtWHh5RGNqRTNITGhGUWZ5YzI3UElqTGNNZVl2UzdCRVdvSWR0UTlPdUh4VlhvZUR3SWwxeTdDblZNZUViTVl6Q2xGM0owakM4NmRVN3d1N1Q3VmRuOS05cS1pejQtSXpfSWhYeGs?oc=5" target="_blank" rel="noopener"><span class="cnn-src">Time Out Worldwide</span> Black Coffee @ Buda Castle | Music in Budapest</a><span class="cnn-sep">•</span><a class="cnn-item" href="https://news.google.com/rss/articles/CBMifkFVX3lxTE13THBzc3BrdVg0M01iUTJkOVZhbVlINlAxQ3I4V2hIazdyclZaV3N1RDlTQ2xKbWxRRUFPdWcwbUdXWDFJTm5qcWl2T3Y3SmJ6M19VOHlFRllodzhydWdxWUJQUjl5U1puQ2pYM1EtTlJ1ZHJSUFcwUG1JV3Bidw?oc=5" target="_blank" rel="noopener"><span class="cnn-src">Capital FM Africa</span> Get Yourself A Black Coffee And Twende Open Air</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#feed"><span class="cnn-src">DADOS IMS 2026</span> Mercado Eletrônico Global atinge US$ 15,1 Bilhões</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#feed"><span class="cnn-src">SPLICE 2026</span> Samples de Afro House disparam +778% em todo o mundo</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#feed"><span class="cnn-src">CENA GLOBAL</span> Alemanha assume #1 mundial em streaming de Afro House</a><span class="cnn-sep">•</span><a class="cnn-item" href="https://open.spotify.com/playlist/4KtSXxHf8Vhma3XwNJyQXT" target="_blank" rel="noopener"><span class="cnn-src">SPOTIFY</span> Ouça Afro House - Essencial (20 faixas curadas semanalmente)</a><span class="cnn-sep">•</span><a class="cnn-item" href="https://news.google.com/rss/articles/CBMioAFBVV95cUxQc2RyUFhua3dzNFdoMDFyRzB3azFRZEEzcXBnYnQzNGV2T19pRFZpRFpyVFNNVFpkQnR5ZEVCNTU4WmlyWFJyb21QYjEtcktoa1V3dWloMll1ZndIa0ZsSTk5cGxRRFVqSVpJd3dJNFhrbFZkVjlFRHd3cWwwa29CS0RqUnRHOEtCNlpRdlFadVNfUVZ6dnhlOXFQQVZVMXAy?oc=5" target="_blank" rel="noopener"><span class="cnn-src">We Rave You</span> Black Coffee plays private set at Ye and Bianca Censori’s anniversary</a><span class="cnn-sep">•</span><a class="cnn-item" href="https://news.google.com/rss/articles/CBMiigFBVV95cUxPLUNFcFo2UmJXS0wzc1NrZmFYVzU5ZjJBTEZLS3Bha0JnUndQUEJ1VXZobnNTOVNuLXp1bktodlp6dGlIYWl6aWx1WUlnV3VXdzdPRWh5SlBGNDZXZ09IcFhYVXVWUzl1ODRyV2NQOHZmekpZVzJSa2FlY09VYXpaaC04eVJqRHB5WFE?oc=5" target="_blank" rel="noopener"><span class="cnn-src">Complex</span> Black Coffee To Headline ‘THIS IS ME’ In Lagos This December</a><span class="cnn-sep">•</span><a class="cnn-item" href="https://news.google.com/rss/articles/CBMipwFBVV95cUxPTnRHWW5Oa0Q4ZDRmYzRNdkVpY0ZvSG9peHJGTXM3MkVxanp2WFhxS2JveDFQUm1yVTJMclFhWVpjNEhEejRRV2tJcENYQVBxb0lOcXdid040Q3c2cFhta3U0SUtvdEQzdDFwQUI5SVNPalFFQ0pNQk5GdVIyd0RzaUxWV1gzUWdKQnZUWkxRTVJ5Sk1RVWE4NDhDd1FaWHZRNndrbFNpZw?oc=5" target="_blank" rel="noopener"><span class="cnn-src">Beatportal</span> Blanka Mazimela Returns to Get Physical Music with Mamela EP</a><span class="cnn-sep">•</span><a class="cnn-item" href="https://news.google.com/rss/articles/CBMilwFBVV95cUxNNjZCWGdySUdEazFubmFnd2ZGZ2RRTWlTZEtBM2VhX3cxaFdfVzZCdVZRcGpuUnIzLUktUXJBd0F6cWg5WFVweE5RQ0N5S3RSYUdUN1BpWVgxdUV3WXhnVnh1dUNfRGtyMkxWVFVXS3NMUUdadGotRWc0V3JDdjZsTk9ibFh4RVFGcjRaNFNkM0ZsM0N4N3FF?oc=5" target="_blank" rel="noopener"><span class="cnn-src">Music In Africa</span> SA: Bucie to release new Afro-house single on 19 November</a><span class="cnn-sep">•</span><a class="cnn-item" href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxPd29EQ0M4VHU1Y1o0UWNFQnl0VzVwZk1mQzRwYmJxSmJ3VlFKSm90Uk4zQVdQT2JyeUFtSFhvS01Da1ZMQmMwRjZvdWxDc0RyWHFiV2NsNVpfYUpWTDhXblRDMnh3QkxranQzRTdHQ2kzcGZReEpnQnR4eGRHeGRtdTU5OEprcDBEcEFJNTRpRjREb014N0hOTnlFNmg2dGVjTHM3Q19wOG4?oc=5" target="_blank" rel="noopener"><span class="cnn-src">Beatportal</span> Kitty Amor on Keeping Afro House Rooted as It Goes Global [Q&amp;A]</a><span class="cnn-sep">•</span><a class="cnn-item" href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxPVHNEZnZTZDYzNFI0UjR0a0tmSU5sRl9qT3lLRWl6MWpQRkFDYTU0SU5JY2U1aEM5cmFZRy1fcUg4bHhySy1hS1pWMW1TTDA4dXA5RXoyZGZxNlNEY2tBWDNWSmdRSTNNNXVqTDIyYXZSYlNJZnF6YTd1UEhIOFNLeWhjRDVNUkNzOEt0eVdvY1AyV0hpZWlVdTdOUjJFNmpuQ3BJaFp6UGdMeHNLLTlfQ25veVBKSmViOVVMYy1MS08?oc=5" target="_blank" rel="noopener"><span class="cnn-src">Music In Africa</span> SA: Zakes Bantwini collaborates with Sunglass Hut on exclusive three-track vinyl release</a><span class="cnn-sep">•</span><a class="cnn-item" href="https://news.google.com/rss/articles/CBMijgFBVV95cUxPblFEZG1HaGRUQ0JkMDkyMmNVdzFUbTkyckxUNURmNWJ3eUktZExieG9va1htOXpPRDRYUXVqQ0pXNUw4YkYzSF9OdlNqRGRKajcwSno2ODN6a0ZuUE95YjQ0dkFydmdjTWpPTVk0UTVvcDdkN0Q4dXFUMDVoeklra3FvbGZIYzZkVXZyYmtR?oc=5" target="_blank" rel="noopener"><span class="cnn-src">OkayAfrica</span> Songs from African Artists You Must Hear This Week</a><span class="cnn-sep">•</span><a class="cnn-item" href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxObmRoQWcwVDJCaTNwaHVFWVlQNnBERWU4QUtaX05HeHE5V2FyTXhJOWxvYzUwbTlyMkZqODZpbngzbXNpTy1fV2RYMmIzeVBOeUtpbGtIbUVFMjc4Tmd2Z2llT0xyNTY4UGV6alNCOWFVcUVEOXFvVkw2eFgzVHdQUFJRVVZ6aHNjZ3ln?oc=5" target="_blank" rel="noopener"><span class="cnn-src">How Music Charts</span> How Is Germany Becoming A New Hub For Afro House Music</a><span class="cnn-sep">•</span><a class="cnn-item" href="https://news.google.com/rss/articles/CBMicEFVX3lxTE5EeGMtWHh5RGNqRTNITGhGUWZ5YzI3UElqTGNNZVl2UzdCRVdvSWR0UTlPdUh4VlhvZUR3SWwxeTdDblZNZUViTVl6Q2xGM0owakM4NmRVN3d1N1Q3VmRuOS05cS1pejQtSXpfSWhYeGs?oc=5" target="_blank" rel="noopener"><span class="cnn-src">Time Out Worldwide</span> Black Coffee @ Buda Castle | Music in Budapest</a><span class="cnn-sep">•</span><a class="cnn-item" href="https://news.google.com/rss/articles/CBMifkFVX3lxTE13THBzc3BrdVg0M01iUTJkOVZhbVlINlAxQ3I4V2hIazdyclZaV3N1RDlTQ2xKbWxRRUFPdWcwbUdXWDFJTm5qcWl2T3Y3SmJ6M19VOHlFRllodzhydWdxWUJQUjl5U1puQ2pYM1EtTlJ1ZHJSUFcwUG1JV3Bidw?oc=5" target="_blank" rel="noopener"><span class="cnn-src">Capital FM Africa</span> Get Yourself A Black Coffee And Twende Open Air</a><span class="cnn-sep">•</span></div>
     </div>
   </div>
   <main class="article-wrap">
@@ -320,8 +379,9 @@ footer a:hover { color: var(--amber); }
       <div class="byline">
         <span>Por <strong>Redação AfroHouseMundo</strong> • Mídia &amp; Inteligência</span>
         <div class="share-row">
-          <a class="share-btn" href="https://api.whatsapp.com/send?text=Como a Alemanha ultrapassou os EUA e Berlim virou epicentro do Afro House%20https://afrohousemundo.com.br/artigos/alemanha-berlim-maior-mercado-afro-house-keinemusik.html" target="_blank">WhatsApp ↗</a>
-          <a class="share-btn" href="https://twitter.com/intent/tweet?text=Como a Alemanha ultrapassou os EUA e Berlim virou epicentro do Afro House&url=https://afrohousemundo.com.br/artigos/alemanha-berlim-maior-mercado-afro-house-keinemusik.html" target="_blank">X ↗</a>
+          <button class="share-btn" style="background:#111;color:#f59e0b;border-color:#111;cursor:pointer;" onclick='shareItem("Como a Alemanha ultrapassou os EUA e Berlim virou epicentro do Afro House", "https://afrohousemundo.com.br/artigos/alemanha-berlim-maior-mercado-afro-house-keinemusik.html")'>📲 Compartilhar</button>
+          <a class="share-btn" style="background:#16a34a;color:#fff;border-color:#16a34a;" href="https://api.whatsapp.com/send?text=Como a Alemanha ultrapassou os EUA e Berlim virou epicentro do Afro House%20https://afrohousemundo.com.br/artigos/alemanha-berlim-maior-mercado-afro-house-keinemusik.html" target="_blank" rel="noopener">💬 WhatsApp</a>
+          <button class="share-btn" style="cursor:pointer;" onclick='copyLink("https://afrohousemundo.com.br/artigos/alemanha-berlim-maior-mercado-afro-house-keinemusik.html")'>🔗 Copiar</button>
         </div>
       </div>
 
@@ -350,6 +410,20 @@ footer a:hover { color: var(--amber); }
         </ul>
       </div>
     </div>
+
+      <div class="art-share-box">
+        <div>
+          <strong>📲 Curtiu essa matéria? Compartilhe com a cena!</strong>
+          <span>Envie para um DJ, produtor ou grupo de Afro House</span>
+        </div>
+        <div class="share-pills">
+          <button class="sp-btn" style="background:#111;color:#f59e0b;" onclick='shareItem("Como a Alemanha ultrapassou os EUA e Berlim virou epicentro do Afro House", "https://afrohousemundo.com.br/artigos/alemanha-berlim-maior-mercado-afro-house-keinemusik.html")'>📲 Compartilhar</button>
+          <a class="sp-btn" style="background:#16a34a;color:#fff;" href="https://api.whatsapp.com/send?text=Como a Alemanha ultrapassou os EUA e Berlim virou epicentro do Afro House%20https://afrohousemundo.com.br/artigos/alemanha-berlim-maior-mercado-afro-house-keinemusik.html" target="_blank" rel="noopener">💬 WhatsApp</a>
+          <a class="sp-btn" style="background:#0284c7;color:#fff;" href="https://t.me/share/url?url=https://afrohousemundo.com.br/artigos/alemanha-berlim-maior-mercado-afro-house-keinemusik.html&text=Como a Alemanha ultrapassou os EUA e Berlim virou epicentro do Afro House" target="_blank" rel="noopener">✈️ Telegram</a>
+          <a class="sp-btn" style="background:#111;color:#fff;" href="https://twitter.com/intent/tweet?text=Como a Alemanha ultrapassou os EUA e Berlim virou epicentro do Afro House&url=https://afrohousemundo.com.br/artigos/alemanha-berlim-maior-mercado-afro-house-keinemusik.html" target="_blank" rel="noopener">𝕏 Postar</a>
+          <button class="sp-btn" style="background:#fff;color:#111;border:1px solid var(--border);" onclick='copyLink("https://afrohousemundo.com.br/artigos/alemanha-berlim-maior-mercado-afro-house-keinemusik.html")'>🔗 Copiar Link</button>
+        </div>
+      </div>
 
       <div style="margin:30px 0;">
         <h3 style="font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--green);margin-bottom:10px;">🎧 Ouça enquanto lê — Playlist Oficial Afro House - Essencial</h3>
@@ -414,6 +488,22 @@ footer a:hover { color: var(--amber); }
     </div>
   </footer>
   
+  <div class="share-modal-bg" id="share-modal" onclick="if(event.target===this)closeShareModal()">
+    <div class="share-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <h4>📲 Compartilhar</h4>
+        <button onclick="closeShareModal()" style="background:none;border:none;font-size:20px;cursor:pointer;color:#57534e;">✕</button>
+      </div>
+      <p id="share-modal-title"></p>
+      <div class="share-grid">
+        <a id="sm-wa" class="share-net sn-wa" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a id="sm-x" class="share-net sn-x" target="_blank" rel="noopener">𝕏 Postar</a>
+        <a id="sm-tg" class="share-net sn-tg" target="_blank" rel="noopener">✈️ Telegram</a>
+        <button id="sm-cp" class="share-net sn-cp" type="button">🔗 Copiar Link</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast-msg" id="toast-msg"></div>
   <nav class="mobile-dock" aria-label="Menu inferior mobile">
     <a href="../index.html#top"><span class="ic">🏠</span>Início</a>
     <a href="../index.html#feed"><span class="ic">📰</span>Feed</a>
@@ -422,6 +512,14 @@ footer a:hover { color: var(--amber); }
     <a class="dock-hl" href="../index.html#newsletter"><span class="ic">✉️</span>News</a>
   </nav>
   <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast-msg');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
     function toggleMobSearch() {
       const d = document.getElementById('mob-search-drawer');
       if (!d) return;
@@ -431,6 +529,41 @@ footer a:hover { color: var(--amber); }
         if (inp) inp.focus();
       }
     }
+    function shareItem(title, url) {
+      const fullUrl = url.startsWith('http') ? url : (window.location.origin + '/' + url.replace(/^\.\.\//, '').replace(/^\//, ''));
+      if (navigator.share) {
+        navigator.share({ title: title + ' | AfroHouseMundo', text: title, url: fullUrl }).catch(() => {});
+        return;
+      }
+      const m = document.getElementById('share-modal');
+      document.getElementById('share-modal-title').textContent = title;
+      const encT = encodeURIComponent(title + ' — AfroHouseMundo');
+      const encU = encodeURIComponent(fullUrl);
+      document.getElementById('sm-wa').href = 'https://api.whatsapp.com/send?text=' + encT + '%20' + encU;
+      document.getElementById('sm-x').href = 'https://twitter.com/intent/tweet?text=' + encT + '&url=' + encU;
+      document.getElementById('sm-tg').href = 'https://t.me/share/url?url=' + encU + '&text=' + encT;
+      document.getElementById('sm-cp').onclick = () => copyLink(fullUrl);
+      m.classList.add('open');
+    }
+    function closeShareModal() {
+      const m = document.getElementById('share-modal');
+      if (m) m.classList.remove('open');
+    }
+    function copyLink(url) {
+      const fullUrl = url || window.location.href;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(fullUrl).then(() => { closeShareModal(); showToast('✅ Link copiado! Cole onde quiser.'); });
+      } else {
+        closeShareModal(); showToast('🔗 ' + fullUrl);
+      }
+    }
+    // Reading progress bar on scroll
+    window.addEventListener('scroll', () => {
+      const bar = document.getElementById('read-progress');
+      if (!bar) return;
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
+    }, { passive: true });
   </script>
 </body>
 </html>
