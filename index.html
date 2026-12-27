@@ -302,6 +302,26 @@ section[id], div[id] { scroll-margin-top: 76px; }
 .npc-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; color: #e7e5e4; margin-bottom: 14px; }
 .beehiiv-wrap { background: rgba(255,255,255,.06); border-radius: 10px; padding: 10px; }
 
+/* $0/MONTH MONETIZATION ECOSYSTEM HUB (AFFILIATES + DIGITAL PRODUCTS + DEMOS) */
+.eco-hub { margin: 34px 0 32px; background: var(--paper); border: 1px solid var(--border); border-radius: 16px; padding: 26px 26px; }
+.eco-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 18px; }
+.eco-tab { background: #f4f2eb; border: 1px solid var(--border); color: #111; padding: 10px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 800; cursor: pointer; transition: .15s; min-height: 40px; }
+.eco-tab.active { background: #111; color: var(--amber); border-color: #111; }
+.eco-pane { display: none; }
+.eco-pane.active { display: block; }
+.eco-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 900px) { .eco-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .eco-grid { grid-template-columns: 1fr; } .eco-hub { padding: 18px 14px; } .eco-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .eco-tab { flex-shrink: 0; } }
+.eco-card { background: #faf9f5; border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; transition: .15s; }
+.eco-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+.eco-cat { font-size: 10px; font-weight: 900; letter-spacing: .1em; color: var(--terracotta); text-transform: uppercase; }
+.eco-card h3 { font-family: Georgia, serif; font-size: 17px; line-height: 1.25; color: #111; margin: 4px 0; }
+.eco-card p { font-size: 13px; color: var(--muted); line-height: 1.48; }
+.eco-cta { display: inline-flex; align-items: center; justify-content: center; background: #111; color: var(--amber); text-decoration: none; font-size: 12px; font-weight: 800; padding: 10px 14px; border-radius: 8px; min-height: 40px; }
+.eco-cta:hover { background: var(--green); color: #fff; }
+.eco-cta.gold { background: linear-gradient(135deg, #ea580c, #f59e0b); color: #111; }
+.conar-note { margin-top: 14px; font-size: 11.5px; color: var(--muted); border-top: 1px solid #f0ede4; padding-top: 10px; }
+
 /* SOURCES & REFERENCE LIBRARY BOX IN ARTICLES */
 .refs-box { background: #f8f6f0; border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin: 28px 0; }
 .refs-box h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--green); margin-bottom: 10px; }
@@ -804,6 +824,122 @@ footer a:hover { color: var(--amber); }
           </div>
         </article></div>
     </section>
+
+    <!-- 6. $0/MONTH MONETIZATION ECOSYSTEM: SETUP & AFFILIATES + DIGITAL LIBRARY PRO + DEMO FEEDBACK / NAMING RIGHTS -->
+    <section class="eco-hub" id="ecossistema">
+      <div class="embed-head" style="margin-bottom:6px;">
+        <div>
+          <span style="font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--terracotta);text-transform:uppercase;">🎛️ FERRAMENTAS, BIBLIOTECA PRO &amp; CURADORIA • ECOSSISTEMA AFROHOUSEMUNDO</span>
+          <h2>Setup Recomendado, Produtos Digitais &amp; Feedback de Demos</h2>
+          <p style="font-size:14px;color:var(--muted);margin-top:4px;">Recursos práticos selecionados para DJs, produtores, selos e fãs acelerarem sua jornada no Afro House.</p>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="setup.html" style="font-size:12.5px;font-weight:800;color:var(--green);text-decoration:none;">Página Setup →</a>
+          <a href="biblioteca.html" style="font-size:12.5px;font-weight:800;color:var(--green);text-decoration:none;">Página Biblioteca PRO →</a>
+        </div>
+      </div>
+      <div class="eco-tabs">
+        <button class="eco-tab active" type="button" onclick="switchEco('aff', this)">🎛️ Setup &amp; Ferramentas DJ/Produtor</button>
+        <button class="eco-tab" type="button" onclick="switchEco('prod', this)">📚 Biblioteca &amp; Produtos PRO</button>
+        <button class="eco-tab" type="button" onclick="switchEco('demo', this)">🎧 Feedback de Demos &amp; Patrocínio</button>
+      </div>
+      <div class="eco-pane active" id="eco-aff">
+        <div class="eco-grid"><div class="eco-card">
+          <div>
+            <span class="eco-cat">🥁 SAMPLES &amp; PLUGINS</span>
+            <h3>Splice — Afro House &amp; 3-Step Samples</h3>
+            <p>A maior biblioteca de percussões africanas, log drums, vocais e loops de Afro House (+778% de crescimento em 2026).</p>
+          </div>
+          <a class="eco-cta" href="https://splice.com/sounds/genres/afro-house" target="_blank" rel="noopener sponsored">Explorar Splice ↗</a>
+        </div><div class="eco-card">
+          <div>
+            <span class="eco-cat">🚀 DISTRIBUIÇÃO MUSICAL</span>
+            <h3>DistroKid — Lance no Spotify &amp; Beatport</h3>
+            <p>Coloque suas tracks de Afro House no Spotify, Apple Music, TikTok e Beatport mantendo 100% dos seus royalties.</p>
+          </div>
+          <a class="eco-cta" href="https://distrokid.com/" target="_blank" rel="noopener sponsored">Testar com Desconto ↗</a>
+        </div><div class="eco-card">
+          <div>
+            <span class="eco-cat">🎛️ SAMPLES &amp; PLUGINS</span>
+            <h3>Plugin Boutique — Synths &amp; Efeitos</h3>
+            <p>Plugins de bateria orgânica, reverbs atmosféricos e sintetizadores usados por produtores de Berlim a Joanesburgo.</p>
+          </div>
+          <a class="eco-cta" href="https://www.pluginboutique.com/" target="_blank" rel="noopener sponsored">Ver Ofertas ↗</a>
+        </div><div class="eco-card">
+          <div>
+            <span class="eco-cat">💿 MÚSICA &amp; CHARTS</span>
+            <h3>Beatport — Afro House Top 100 (WAV/AIFF)</h3>
+            <p>Compre faixas em alta qualidade para tocar em CDJs e acompanhe o chart oficial de Afro House.</p>
+          </div>
+          <a class="eco-cta" href="https://www.beatport.com/genre/afro-house/89" target="_blank" rel="noopener sponsored">Abrir Beatport ↗</a>
+        </div><div class="eco-card">
+          <div>
+            <span class="eco-cat">🎧 EQUIPAMENTOS DJ &amp; ESTÚDIO</span>
+            <h3>Kit DJ &amp; Estúdio Afro House (Amazon BR)</h3>
+            <p>Controladoras AlphaTheta/Pioneer DDJ-FLX4, fones Sennheiser HD 25 / AIAIAI TMA-2 e monitores de referência.</p>
+          </div>
+          <a class="eco-cta" href="https://www.amazon.com.br/s?k=controladora+dj+pioneer+ddj+flx4" target="_blank" rel="noopener sponsored">Ver Setup na Amazon ↗</a>
+        </div><div class="eco-card">
+          <div>
+            <span class="eco-cat">🎟️ INGRESSOS &amp; FESTIVAIS</span>
+            <h3>Festas &amp; Festivais Afro House (Agenda)</h3>
+            <p>Ingressos para eventos, sunset sessions e festivais de Afro House no Brasil e no mundo.</p>
+          </div>
+          <a class="eco-cta" href="https://quero-divulgar-meu-evento.zite.so/" target="_blank" rel="noopener sponsored">Divulgar ou Ver Eventos →</a>
+        </div></div>
+        <div class="conar-note">Transparência editorial (CONAR): alguns links de ferramentas, equipamentos e plataformas acima são links recomendados/afiliados que ajudam a manter o AfroHouseMundo independente sem custo extra para você.</div>
+      </div>
+      <div class="eco-pane" id="eco-prod">
+        <div class="eco-grid"><div class="eco-card" style="background:#141210;color:#faf5ef;border-color:rgba(245,158,11,.4);">
+          <div>
+            <span class="eco-cat" style="color:#fbbf24;">📒 PRÉ-VENDA • MARGEM ~95%</span>
+            <h3 style="color:#fff;">Diretório Afro House 2026 (PRO)</h3>
+            <p style="color:#d6d3d1;">Banco curado e atualizado com contatos de gravadoras, curadores de playlists, bookings, clubs e festivais de Afro House no Brasil, Europa e África.</p>
+          </div>
+          <a class="eco-cta gold" href="https://api.whatsapp.com/send/?phone=5562981606557&amp;text=Quero+entrar+na+lista+VIP+do+Diret%C3%B3rio+Afro+House+2026+PRO!&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener">Lista VIP / Pré-lançamento →</a>
+        </div><div class="eco-card" style="background:#141210;color:#faf5ef;border-color:rgba(245,158,11,.4);">
+          <div>
+            <span class="eco-cat" style="color:#fbbf24;">🚀 GUIA PRÁTICO • PDF + CHECKLIST</span>
+            <h3 style="color:#fff;">Playbook: Como Lançar sua Track de Afro House</h3>
+            <p style="color:#d6d3d1;">Passo a passo de 30 dias para posicionar seu single no Beatport, Traxsource, Spotify, TikTok e radar de DJs internacionais sem desperdiçar verba.</p>
+          </div>
+          <a class="eco-cta gold" href="https://api.whatsapp.com/send/?phone=5562981606557&amp;text=Quero+o+Playbook+de+Lan%C3%A7amento+Afro+House+2026!&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener">Lista VIP / Pré-lançamento →</a>
+        </div><div class="eco-card" style="background:#141210;color:#faf5ef;border-color:rgba(245,158,11,.4);">
+          <div>
+            <span class="eco-cat" style="color:#fbbf24;">🥁 EM PRODUÇÃO • COLLAB CENA</span>
+            <h3 style="color:#fff;">Afro House &amp; 3-Step Essential Starter Kit</h3>
+            <p style="color:#d6d3d1;">Percussões orgânicas, shakers, congas, log drums e presets curados com produtores da cena para acelerar suas produções.</p>
+          </div>
+          <a class="eco-cta gold" href="https://api.whatsapp.com/send/?phone=5562981606557&amp;text=Quero+ser+avisado+do+Afro+House+%26+3-Step+Starter+Kit!&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener">Avise-me no Lançamento →</a>
+        </div></div>
+        <div class="conar-note">Entre na Lista VIP sem compromisso — avisamos primeiro e liberamos condição de fundador no lançamento oficial.</div>
+      </div>
+      <div class="eco-pane" id="eco-demo">
+        <div class="eco-grid"><div class="eco-card">
+          <div>
+            <span class="eco-cat">🎧 RESPOSTA GARANTIDA</span>
+            <h3>Groover — Feedback Garantido em 48h</h3>
+            <p>Envie sua demo para nossa curadoria na Groover e receba análise técnica detalhada (mix, groove e potencial de pista) garantida.</p>
+          </div>
+          <a class="eco-cta" href="https://groover.co/" target="_blank" rel="noopener">Acessar Canal de Curadoria ↗</a>
+        </div><div class="eco-card">
+          <div>
+            <span class="eco-cat">🎧 INTERNACIONAL</span>
+            <h3>SubmitHub — Curadoria &amp; Playlist Review</h3>
+            <p>Canal internacional para produtores que buscam feedback rápido, transparente e consideração editorial/playlist.</p>
+          </div>
+          <a class="eco-cta" href="https://www.submithub.com/" target="_blank" rel="noopener">Acessar Canal de Curadoria ↗</a>
+        </div><div class="eco-card" style="background:#141210;color:#faf5ef;border-color:rgba(245,158,11,.4);">
+          <div>
+            <span class="eco-cat" style="color:#fbbf24;">🏷️ PATROCÍNIO DE PROPRIEDADE</span>
+            <h3 style="color:#fff;">Naming Rights — Radar, Playlist ou Newsletter</h3>
+            <p style="color:#d6d3d1;">Coloque sua marca, festival ou gravadora apresentando nossos ativos editoriais por 30 dias em todas as páginas.</p>
+          </div>
+          <a class="eco-cta gold" href="partners.html">Solicitar Cota Mensal →</a>
+        </div></div>
+        <div class="conar-note">Separação editorial inegociável: o envio editorial gratuito no <a href="#envios" style="color:var(--green);font-weight:700;">Kit de Lançamento</a> continua sempre aberto; canais de feedback remuneram exclusivamente o tempo de escuta e análise técnica, nunca compra de matéria.</div>
+      </div>
+    </section>
   </main>
 
   <!-- IN-SITE READER PREVIEW MODAL FOR EXTERNAL SOURCES -->
@@ -881,11 +1017,13 @@ footer a:hover { color: var(--amber); }
         </ul>
       </div>
       <div>
-        <h4>Institucional &amp; Parcerias</h4>
+        <h4>Institucional &amp; Ecossistema</h4>
         <ul>
+          <li><a href="setup.html">🎛️ Setup &amp; Ferramentas DJ/Produtor</a></li>
+          <li><a href="biblioteca.html">📚 Biblioteca PRO &amp; Produtos Digitais</a></li>
+          <li><a href="partners.html">✨ Anuncie / Spotlight &amp; Media Kit</a></li>
+          <li><a href="links.html">🔗 Hub de Links Oficiais</a></li>
           <li><a href="sobre.html">Sobre Nós</a></li>
-          <li><a href="partners.html">Anuncie / Media Kit</a></li>
-          <li><a href="links.html">Hub de Links Oficiais</a></li>
           <li><a href="contato.html">Contato &amp; Envios</a></li>
           <li><a href="privacidade.html">Política de Privacidade</a></li>
         </ul>
@@ -1200,6 +1338,13 @@ footer a:hover { color: var(--amber); }
       document.getElementById('home-embed-frame').src = url;
       const ext = document.getElementById('embed-ext-link');
       if (ext) ext.href = url;
+    }
+    function switchEco(id, btn) {
+      document.querySelectorAll('.eco-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.eco-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const el = document.getElementById('eco-' + id);
+      if (el) el.classList.add('active');
     }
   </script>
 </body>

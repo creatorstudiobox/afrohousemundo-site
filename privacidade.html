@@ -299,6 +299,26 @@ section[id], div[id] { scroll-margin-top: 76px; }
 .npc-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; color: #e7e5e4; margin-bottom: 14px; }
 .beehiiv-wrap { background: rgba(255,255,255,.06); border-radius: 10px; padding: 10px; }
 
+/* $0/MONTH MONETIZATION ECOSYSTEM HUB (AFFILIATES + DIGITAL PRODUCTS + DEMOS) */
+.eco-hub { margin: 34px 0 32px; background: var(--paper); border: 1px solid var(--border); border-radius: 16px; padding: 26px 26px; }
+.eco-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 18px; }
+.eco-tab { background: #f4f2eb; border: 1px solid var(--border); color: #111; padding: 10px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 800; cursor: pointer; transition: .15s; min-height: 40px; }
+.eco-tab.active { background: #111; color: var(--amber); border-color: #111; }
+.eco-pane { display: none; }
+.eco-pane.active { display: block; }
+.eco-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 900px) { .eco-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .eco-grid { grid-template-columns: 1fr; } .eco-hub { padding: 18px 14px; } .eco-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .eco-tab { flex-shrink: 0; } }
+.eco-card { background: #faf9f5; border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; transition: .15s; }
+.eco-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+.eco-cat { font-size: 10px; font-weight: 900; letter-spacing: .1em; color: var(--terracotta); text-transform: uppercase; }
+.eco-card h3 { font-family: Georgia, serif; font-size: 17px; line-height: 1.25; color: #111; margin: 4px 0; }
+.eco-card p { font-size: 13px; color: var(--muted); line-height: 1.48; }
+.eco-cta { display: inline-flex; align-items: center; justify-content: center; background: #111; color: var(--amber); text-decoration: none; font-size: 12px; font-weight: 800; padding: 10px 14px; border-radius: 8px; min-height: 40px; }
+.eco-cta:hover { background: var(--green); color: #fff; }
+.eco-cta.gold { background: linear-gradient(135deg, #ea580c, #f59e0b); color: #111; }
+.conar-note { margin-top: 14px; font-size: 11.5px; color: var(--muted); border-top: 1px solid #f0ede4; padding-top: 10px; }
+
 /* SOURCES & REFERENCE LIBRARY BOX IN ARTICLES */
 .refs-box { background: #f8f6f0; border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin: 28px 0; }
 .refs-box h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--green); margin-bottom: 10px; }
@@ -505,11 +525,13 @@ footer a:hover { color: var(--amber); }
         </ul>
       </div>
       <div>
-        <h4>Institucional &amp; Parcerias</h4>
+        <h4>Institucional &amp; Ecossistema</h4>
         <ul>
+          <li><a href="setup.html">🎛️ Setup &amp; Ferramentas DJ/Produtor</a></li>
+          <li><a href="biblioteca.html">📚 Biblioteca PRO &amp; Produtos Digitais</a></li>
+          <li><a href="partners.html">✨ Anuncie / Spotlight &amp; Media Kit</a></li>
+          <li><a href="links.html">🔗 Hub de Links Oficiais</a></li>
           <li><a href="sobre.html">Sobre Nós</a></li>
-          <li><a href="partners.html">Anuncie / Media Kit</a></li>
-          <li><a href="links.html">Hub de Links Oficiais</a></li>
           <li><a href="contato.html">Contato &amp; Envios</a></li>
           <li><a href="privacidade.html">Política de Privacidade</a></li>
         </ul>

@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/logo_ahm.png" />
+  <title>Setup & Ferramentas para DJs e Produtores de Afro House | AfroHouseMundo</title>
+  <meta name="description" content="Seleção curada de samples, plugins, distribuição musical, equipamentos de DJ/estúdio e agenda de eventos recomendados pelo AfroHouseMundo." />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1901351230396163" crossorigin="anonymous"></script>
+  <style>
+:root {
+  --bg: #f4f2eb;
+  --paper: #ffffff;
+  --ink: #111111;
+  --muted: #57534e;
+  --green: #0f766e;
+  --green-dark: #0a524c;
+  --gold: #c58f36;
+  --amber: #f59e0b;
+  --terracotta: #ea580c;
+  --dark: #0e0c0a;
+  --dark-2: #181512;
+  --border: #e5e1d6;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; line-height: 1.6; overflow-x: hidden; }
+a { color: inherit; }
+section[id], div[id] { scroll-margin-top: 76px; }
+
+/* SLEEK SINGLE STICKY HEADER (DESKTOP + ULTRA-SLIM MOBILE APP BAR) */
+.top-strip { background: rgba(255,255,255,.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 12px 20px; position: sticky; top: 0; z-index: 60; box-shadow: 0 2px 14px rgba(0,0,0,.05); }
+.top-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.logo-link { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+.logo-link img { height: 38px; width: 38px; border-radius: 9px; object-fit: cover; }
+.logo-word { font-family: Georgia, serif; font-size: 22px; font-weight: 900; letter-spacing: -0.02em; }
+.logo-word span { color: var(--gold); }
+.search-box { flex: 0 1 260px; }
+.search-box input { width: 100%; padding: 9px 16px; border: 1px solid #d6d3c8; border-radius: 999px; font-size: 14px; background: #faf9f5; outline: none; }
+.search-box input:focus { border-color: var(--gold); background: #fff; }
+.inpage-nav { display: flex; gap: 6px; align-items: center; }
+.inpage-nav a { text-decoration: none; font-size: 12px; font-weight: 800; padding: 8px 13px; border-radius: 999px; background: #f4f2eb; color: #111; border: 1px solid var(--border); transition: .15s; white-space: nowrap; }
+.inpage-nav a:hover { background: #111; color: var(--amber); border-color: #111; }
+.inpage-nav a.gold { background: var(--amber); color: #111; border-color: var(--amber); }
+.mob-actions { display: none; align-items: center; gap: 8px; }
+.mob-icon-btn { width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--border); background: #faf9f5; font-size: 15px; display: grid; place-items: center; cursor: pointer; }
+.mob-cta { text-decoration: none; font-size: 12px; font-weight: 900; padding: 8px 13px; border-radius: 999px; background: var(--amber); color: #111; white-space: nowrap; }
+.mob-search-drawer { display: none; max-width: 1200px; margin: 10px auto 0; }
+.mob-search-drawer.open { display: block; }
+.mob-search-drawer input { width: 100%; padding: 11px 16px; border: 1px solid var(--gold); border-radius: 999px; font-size: 16px; background: #fff; outline: none; }
+
+/* MOBILE FLOATING APP DOCK (THUMB-REACHABLE NAVIGATION) */
+.mobile-dock { display: none; }
+@media (max-width: 768px) {
+  .top-strip { padding: 10px 14px; }
+  .logo-link img { height: 34px; width: 34px; }
+  .logo-word { font-size: 19px; }
+  .search-box, .inpage-nav { display: none; }
+  .mob-actions { display: flex; }
+  .mobile-dock {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    position: fixed; left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom));
+    z-index: 80; background: rgba(14,12,10,.95); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(197,143,54,.38); border-radius: 18px; padding: 6px 4px;
+    box-shadow: 0 12px 32px rgba(0,0,0,.35);
+  }
+  .mobile-dock a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    text-decoration: none; color: #e7e5e4; font-size: 10px; font-weight: 800; padding: 6px 2px;
+    border-radius: 12px; min-height: 44px;
+  }
+  .mobile-dock a .ic { font-size: 16px; line-height: 1; }
+  .mobile-dock a:active, .mobile-dock a.dock-hl { color: var(--amber); background: rgba(245,158,11,.12); }
+  footer { padding-bottom: 100px !important; }
+}
+
+/* INFINITE SCROLL SENTINEL & FEED ANIMATION */
+@keyframes cardFadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.art-card.reveal { animation: cardFadeIn .35s ease forwards; }
+.feed-status-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; font-size: 12.5px; color: var(--muted); font-weight: 700; }
+.scroll-sentinel { text-align: center; padding: 30px 16px 12px; color: var(--muted); font-size: 13px; font-weight: 700; }
+.load-more-btn { background: #111; color: var(--amber); border: none; padding: 11px 22px; border-radius: 999px; font-weight: 800; font-size: 12.5px; cursor: pointer; margin-top: 8px; }
+.load-more-btn:hover { background: var(--green); color: #fff; }
+.spinner-dots { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); margin: 0 3px; animation: pulseDot 1s infinite alternate; }
+@keyframes pulseDot { from { opacity: .25; transform: scale(.8); } to { opacity: 1; transform: scale(1.2); } }
+
+/* CNN-STYLE LIVE BREAKING NEWS MARQUEE TICKER */
+.cnn-ticker { background: var(--dark); color: #f5f5f4; border-bottom: 1px solid #292524; display: flex; align-items: center; overflow: hidden; height: 38px; position: relative; }
+.cnn-badge { background: #dc2626; color: #fff; font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; padding: 0 14px; height: 100%; display: flex; align-items: center; gap: 7px; flex-shrink: 0; z-index: 5; box-shadow: 4px 0 14px rgba(0,0,0,.45); }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: livePulse 1.2s infinite; }
+@keyframes livePulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.75); } }
+.cnn-track-wrap { overflow: hidden; flex: 1; display: flex; align-items: center; }
+.cnn-track { display: flex; align-items: center; gap: 36px; white-space: nowrap; will-change: transform; animation: cnnMarquee 58s linear infinite; padding-left: 20px; }
+.cnn-ticker:hover .cnn-track, .cnn-ticker:active .cnn-track { animation-play-state: paused; }
+@keyframes cnnMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.cnn-item { color: #e7e5e4; text-decoration: none; font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+.cnn-item:hover { color: var(--amber); }
+.cnn-src { color: var(--amber); font-size: 10.5px; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; }
+.cnn-sep { color: #57534e; }
+
+/* CARD INTERACTIVE ACTION BAR (REACT / SAVE / SHARE) */
+.art-card { background: var(--paper); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
+.art-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,.08); }
+.art-card-link { text-decoration: none; color: inherit; display: flex; flex-direction: column; flex: 1; }
+.card-actions { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 10px 14px; border-top: 1px solid #f0ede4; background: #faf9f5; }
+.act-left { display: flex; gap: 6px; }
+.act-btn { background: #fff; border: 1px solid var(--border); color: #333; padding: 6px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: .15s; min-height: 32px; }
+.act-btn:hover { border-color: #111; color: #111; }
+.act-btn.active { background: #111; color: var(--amber); border-color: #111; }
+.act-btn.share-trig { background: #111; color: #fff; border-color: #111; }
+.act-btn.share-trig:hover { background: var(--green); border-color: var(--green); }
+
+/* INTERACTIVE WEEKLY POLL WIDGET */
+.poll-box { background: linear-gradient(135deg, #12100e 0%, #1c1712 100%); color: #faf5ef; border: 1px solid rgba(197,143,54,.4); border-radius: 14px; padding: 22px 24px; margin-bottom: 28px; }
+.poll-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.poll-kicker { color: var(--amber); font-size: 10.5px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; display: block; }
+.poll-box h3 { font-family: Georgia, serif; font-size: 21px; line-height: 1.25; }
+.poll-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 700px) { .poll-opts { grid-template-columns: 1fr; } }
+.poll-opt { position: relative; overflow: hidden; text-align: left; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); color: #faf5ef; border-radius: 10px; padding: 12px 14px; cursor: pointer; font-size: 13.5px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 10px; transition: .15s; min-height: 46px; }
+.poll-opt:hover { border-color: var(--amber); }
+.poll-opt.voted { border-color: var(--amber); }
+.poll-bar { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(245,158,11,.22); width: 0%; transition: width .55s cubic-bezier(.22,1,.36,1); z-index: 0; }
+.poll-opt span { position: relative; z-index: 1; }
+.poll-pct { color: var(--amber); font-weight: 900; font-size: 12.5px; }
+.poll-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; font-size: 12px; color: #a8a29e; }
+.poll-share-btn { background: #16a34a; color: #fff; text-decoration: none; font-size: 12px; font-weight: 800; padding: 8px 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px; }
+
+/* READING PROGRESS BAR + SHARE POPOVER + TOAST */
+.read-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, #ea580c, #f59e0b); z-index: 100; transition: width .08s linear; }
+.share-modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.62); backdrop-filter: blur(4px); z-index: 120; align-items: center; justify-content: center; padding: 16px; }
+.share-modal-bg.open { display: flex; }
+.share-modal { background: #fff; color: #111; border-radius: 16px; padding: 22px; width: 100%; max-width: 390px; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+.share-modal h4 { font-family: Georgia, serif; font-size: 19px; margin-bottom: 6px; }
+.share-modal p { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; line-height: 1.4; }
+.share-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.share-net { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px; border-radius: 10px; text-decoration: none; font-size: 13px; font-weight: 800; border: none; cursor: pointer; }
+.sn-wa { background: #16a34a; color: #fff; }
+.sn-x { background: #111; color: #fff; }
+.sn-tg { background: #0284c7; color: #fff; }
+.sn-cp { background: #f4f2eb; color: #111; border: 1px solid var(--border); }
+.toast-msg { position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%) translateY(20px); background: #111; color: var(--amber); border: 1px solid rgba(245,158,11,.45); padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 800; opacity: 0; pointer-events: none; transition: .25s; z-index: 150; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ARTICLE SHARE BAR & REACTIONS */
+.art-share-box { background: #faf8f2; border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin: 28px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.art-share-box strong { font-size: 13.5px; color: #111; display: block; margin-bottom: 2px; }
+.art-share-box span { font-size: 12px; color: var(--muted); }
+.share-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.sp-btn { display: inline-flex; align-items: center; gap: 5px; padding: 9px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; text-decoration: none; border: none; cursor: pointer; min-height: 38px; }
+
+.wrap { max-width: 1200px; margin: 28px auto 56px; padding: 0 20px; }
+
+/* HERO MAGAZINE LEAD SECTION */
+.hero-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 22px; margin-bottom: 30px; }
+@media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } }
+.hero-main { position: relative; border-radius: 10px; overflow: hidden; min-height: 460px; display: flex; flex-direction: column; justify-content: flex-end; text-decoration: none; color: #fff; background: #111; }
+.hero-main img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 15%; transition: transform .4s; }
+.hero-main:hover img { transform: scale(1.03); }
+.hero-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,.1) 0%, rgba(10,10,10,.3) 45%, rgba(10,10,10,.94) 100%); }
+.hero-txt { position: relative; z-index: 4; padding: 30px 32px; }
+.hero-badge { display: inline-block; background: var(--terracotta); color: #fff; font-size: 11px; font-weight: 900; letter-spacing: .12em; padding: 5px 11px; border-radius: 4px; text-transform: uppercase; margin-bottom: 12px; }
+.hero-txt h1 { font-family: Georgia, serif; font-size: 36px; line-height: 1.12; margin-bottom: 10px; }
+.hero-txt p { font-size: 15px; color: #e5e7eb; max-width: 600px; }
+
+.hero-side { display: flex; flex-direction: column; gap: 14px; }
+.side-card { background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: grid; grid-template-columns: 104px 1fr; gap: 14px; align-items: center; text-decoration: none; transition: .15s; }
+.side-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+.side-card img { width: 104px; height: 104px; border-radius: 7px; object-fit: cover; object-position: center 15%; }
+.side-cat { font-size: 10px; font-weight: 900; letter-spacing: .1em; color: var(--terracotta); text-transform: uppercase; margin-bottom: 4px; }
+.side-card h3 { font-family: Georgia, serif; font-size: 16px; line-height: 1.24; color: #111; margin-bottom: 4px; }
+.side-card span { font-size: 11.5px; color: var(--muted); }
+
+/* EDITORIAL MISSION + SPOTIFY PLAYER SPLIT */
+.mission-split { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; background: var(--dark); color: #faf5ef; border-radius: 12px; padding: 26px 28px; margin-bottom: 32px; align-items: center; border: 1px solid rgba(197,143,54,.35); }
+@media (max-width: 860px) { .mission-split { grid-template-columns: 1fr; } }
+.mission-kicker { color: var(--amber); font-size: 11px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 8px; }
+.mission-split h2 { font-family: Georgia, serif; font-size: 26px; line-height: 1.2; margin-bottom: 10px; }
+.mission-split p { font-size: 14px; color: #d6d3d1; margin-bottom: 16px; }
+.editorial-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.editorial-pills a { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); color: #faf5ef; text-decoration: none; font-size: 12px; font-weight: 700; padding: 8px 13px; border-radius: 8px; }
+.editorial-pills a:hover { border-color: var(--amber); color: var(--amber); }
+
+.sec-banner { background: var(--green); color: #fff; text-align: center; padding: 11px 16px; font-weight: 900; font-size: 13.5px; letter-spacing: .16em; text-transform: uppercase; border-radius: 5px; margin-bottom: 20px; }
+.filter-strip { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 22px; }
+.cat-btn { background: #fff; border: 1px solid var(--border); padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer; color: #333; }
+.cat-btn.active, .cat-btn:hover { background: #111; color: var(--amber); border-color: #111; }
+
+/* 3-COLUMN OKAYAFRICA EDITORIAL GRID */
+.mag-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+@media (max-width: 900px) { .mag-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .mag-grid { grid-template-columns: 1fr; } }
+.art-thumb { position: relative; aspect-ratio: 1/1; overflow: hidden; background: #141210; }
+.art-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; transition: transform .3s; }
+.art-card:hover .art-thumb img { transform: scale(1.03); }
+.art-cat { position: absolute; bottom: 10px; left: 10px; color: #fff; font-size: 10.5px; font-weight: 900; letter-spacing: .1em; padding: 4px 10px; border-radius: 3px; text-transform: uppercase; }
+.art-body { padding: 17px; display: flex; flex-direction: column; flex: 1; }
+.art-body h2 { font-family: Georgia, serif; font-size: 19px; line-height: 1.25; font-weight: 700; margin-bottom: 8px; color: #111; }
+.art-body p { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-bottom: 14px; flex: 1; }
+.art-meta { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--green); border-top: 1px solid #f0ede4; padding-top: 10px; }
+
+/* EMBEDDED SUBMISSIONS & PARTNERS HUB RIGHT ON HOMEPAGE */
+.embed-hub { margin: 38px 0 28px; background: var(--paper); border: 1px solid var(--border); border-radius: 12px; padding: 26px 28px; }
+.embed-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
+.embed-head h2 { font-family: Georgia, serif; font-size: 26px; }
+.embed-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.etab { background: #f4f2eb; border: 1px solid var(--border); padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 800; cursor: pointer; color: #222; }
+.etab.active { background: #111; color: var(--amber); border-color: #111; }
+.embed-frame { width: 100%; height: 580px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+.direct-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 16px; }
+.dcard { padding: 14px 16px; border-radius: 10px; text-decoration: none; font-weight: 800; font-size: 13.5px; display: block; color: #fff; }
+.dcard span { display: block; font-size: 11.5px; font-weight: 500; opacity: .92; margin-top: 3px; }
+
+/* PARTNER SLOT */
+.partner-strip { margin: 28px 0; background: var(--dark); color: #faf5ef; border-radius: 10px; padding: 24px 28px; display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; border: 1px solid rgba(197,143,54,.4); }
+.partner-tag { font-size: 10px; font-weight: 900; letter-spacing: .14em; color: var(--amber); text-transform: uppercase; margin-bottom: 5px; display: block; }
+.partner-strip h3 { font-family: Georgia, serif; font-size: 22px; margin-bottom: 4px; }
+.partner-strip p { font-size: 13.5px; color: #d6d3d1; }
+.cta-btn { background: linear-gradient(135deg, #ea580c, #f59e0b); color: #111; text-decoration: none; font-weight: 900; font-size: 13px; padding: 12px 22px; border-radius: 999px; white-space: nowrap; }
+
+/* SPOTLIGHT AD BANNER + HOW IT WORKS FOR LAY BUYERS */
+.spotlight-banner {
+  margin: 26px 0 32px;
+  background: linear-gradient(135deg, #0e0c0a 0%, #23180c 58%, #3b1e0a 100%);
+  color: #faf5ef;
+  border: 1.5px solid rgba(245,158,11,.55);
+  border-radius: 16px;
+  padding: 26px 28px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(0,0,0,.14);
+}
+.spotlight-banner::after {
+  content: "";
+  position: absolute;
+  width: 260px; height: 260px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,158,11,.24), transparent 70%);
+  right: -60px; top: -80px; pointer-events: none;
+}
+.spot-top { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; position: relative; z-index: 2; }
+.spot-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(245,158,11,.18); border: 1px solid rgba(245,158,11,.45); color: var(--amber); font-size: 10.5px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; margin-bottom: 10px; }
+.spotlight-banner h2 { font-family: Georgia, serif; font-size: 27px; line-height: 1.18; margin-bottom: 6px; color: #fff; }
+.spotlight-banner p { font-size: 14px; color: #e7e5e4; max-width: 640px; }
+.spot-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; position: relative; z-index: 2; }
+@media (max-width: 820px) { .spot-steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .spot-steps { grid-template-columns: 1fr; } }
+.spot-step { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 11px 13px; }
+.spot-step strong { display: block; color: var(--amber); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 3px; }
+.spot-step span { font-size: 12.5px; color: #d6d3d1; line-height: 1.38; display: block; }
+
+/* EXTERNAL RADAR SECTION & IN-SITE READER PREVIEW MODAL */
+.radar-section { margin: 42px 0 18px; background: #13110e; color: #faf5ef; border-radius: 16px; padding: 26px 24px; border: 1px solid rgba(197,143,54,.35); }
+.radar-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.radar-head h2 { font-family: Georgia, serif; font-size: 24px; color: #fff; }
+.radar-head p { font-size: 13.5px; color: #a8a29e; }
+.radar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 900px) { .radar-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .radar-grid { grid-template-columns: 1fr; } }
+.radar-card { background: #1d1915; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: .15s; }
+.radar-card:hover { border-color: var(--amber); transform: translateY(-2px); }
+.radar-card-btn { background: none; border: none; text-align: left; color: inherit; cursor: pointer; padding: 0; display: flex; flex-direction: column; flex: 1; width: 100%; }
+.radar-thumb { position: relative; aspect-ratio: 16/10; overflow: hidden; background: #0e0c0a; width: 100%; }
+.radar-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
+.radar-src-pill { position: absolute; top: 10px; left: 10px; background: rgba(14,12,10,.88); border: 1px solid rgba(245,158,11,.5); color: var(--amber); font-size: 10px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; }
+.radar-body { padding: 14px; flex: 1; display: flex; flex-direction: column; }
+.radar-body h3 { font-family: Georgia, serif; font-size: 16.5px; line-height: 1.28; color: #fff; margin-bottom: 8px; }
+.radar-body p { font-size: 12.5px; color: #a8a29e; margin-bottom: 10px; flex: 1; }
+.radar-foot { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-top: 1px solid rgba(255,255,255,.08); font-size: 11.5px; font-weight: 800; color: var(--amber); }
+
+.reader-modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.76); backdrop-filter: blur(6px); z-index: 130; align-items: center; justify-content: center; padding: 16px; }
+.reader-modal-bg.open { display: flex; }
+.reader-modal { background: #fff; color: #111; border-radius: 16px; width: 100%; max-width: 640px; max-height: 88vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+.reader-hero { position: relative; height: 220px; background: #111; }
+.reader-hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
+.reader-close { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 999px; background: rgba(0,0,0,.78); color: #fff; border: 1px solid rgba(255,255,255,.25); font-size: 18px; cursor: pointer; }
+.reader-content { padding: 22px 24px 26px; }
+.reader-kicker { display: inline-block; background: #0f766e; color: #fff; font-size: 10.5px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; margin-bottom: 10px; }
+.reader-content h3 { font-family: Georgia, serif; font-size: 24px; line-height: 1.2; margin-bottom: 12px; }
+.reader-summary { font-size: 15px; line-height: 1.65; color: #333; margin-bottom: 16px; background: #faf8f2; border-left: 4px solid var(--gold); padding: 14px 16px; border-radius: 0 8px 8px 0; }
+.reader-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.reader-stay { background: #111; color: #faf5ef; border-radius: 10px; padding: 14px 16px; margin-top: 14px; font-size: 13px; }
+.reader-stay a { color: var(--amber); font-weight: 800; text-decoration: none; }
+
+/* PREMIUM ILLUSTRATIVE NEWSLETTER SHOWCASE */
+.news-bar { background: linear-gradient(135deg, #0b3b37 0%, #0f766e 55%, #092c29 100%); color: #fff; padding: 44px 20px; margin-top: 40px; border-top: 3px solid var(--gold); }
+.news-inner { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: center; }
+@media (max-width: 860px) { .news-inner { grid-template-columns: 1fr; } }
+.news-tier-pill { display: inline-block; background: var(--amber); color: #111; font-size: 10.5px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; margin-bottom: 10px; }
+.news-inner h3 { font-family: Georgia, serif; font-size: 28px; line-height: 1.18; margin-bottom: 10px; }
+.news-inner p { font-size: 14.5px; color: #e7f6f4; margin-bottom: 16px; line-height: 1.55; }
+.news-features { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+@media (max-width: 520px) { .news-features { grid-template-columns: 1fr; } }
+.nf-item { background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 11px 13px; }
+.nf-item strong { display: block; color: var(--amber); font-size: 12px; margin-bottom: 3px; }
+.nf-item span { font-size: 12px; color: #d6f1ee; line-height: 1.38; display: block; }
+.news-preview-card { background: #111; border: 1px solid rgba(245,158,11,.45); border-radius: 14px; padding: 18px; box-shadow: 0 18px 40px rgba(0,0,0,.28); }
+.npc-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #292524; padding-bottom: 10px; margin-bottom: 12px; font-size: 11px; color: #a8a29e; font-weight: 800; }
+.npc-head span.pro { background: var(--amber); color: #111; padding: 3px 8px; border-radius: 4px; font-weight: 900; }
+.npc-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; color: #e7e5e4; margin-bottom: 14px; }
+.beehiiv-wrap { background: rgba(255,255,255,.06); border-radius: 10px; padding: 10px; }
+
+/* $0/MONTH MONETIZATION ECOSYSTEM HUB (AFFILIATES + DIGITAL PRODUCTS + DEMOS) */
+.eco-hub { margin: 34px 0 32px; background: var(--paper); border: 1px solid var(--border); border-radius: 16px; padding: 26px 26px; }
+.eco-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 18px; }
+.eco-tab { background: #f4f2eb; border: 1px solid var(--border); color: #111; padding: 10px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 800; cursor: pointer; transition: .15s; min-height: 40px; }
+.eco-tab.active { background: #111; color: var(--amber); border-color: #111; }
+.eco-pane { display: none; }
+.eco-pane.active { display: block; }
+.eco-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 900px) { .eco-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .eco-grid { grid-template-columns: 1fr; } .eco-hub { padding: 18px 14px; } .eco-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .eco-tab { flex-shrink: 0; } }
+.eco-card { background: #faf9f5; border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; transition: .15s; }
+.eco-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+.eco-cat { font-size: 10px; font-weight: 900; letter-spacing: .1em; color: var(--terracotta); text-transform: uppercase; }
+.eco-card h3 { font-family: Georgia, serif; font-size: 17px; line-height: 1.25; color: #111; margin: 4px 0; }
+.eco-card p { font-size: 13px; color: var(--muted); line-height: 1.48; }
+.eco-cta { display: inline-flex; align-items: center; justify-content: center; background: #111; color: var(--amber); text-decoration: none; font-size: 12px; font-weight: 800; padding: 10px 14px; border-radius: 8px; min-height: 40px; }
+.eco-cta:hover { background: var(--green); color: #fff; }
+.eco-cta.gold { background: linear-gradient(135deg, #ea580c, #f59e0b); color: #111; }
+.conar-note { margin-top: 14px; font-size: 11.5px; color: var(--muted); border-top: 1px solid #f0ede4; padding-top: 10px; }
+
+/* SOURCES & REFERENCE LIBRARY BOX IN ARTICLES */
+.refs-box { background: #f8f6f0; border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin: 28px 0; }
+.refs-box h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--green); margin-bottom: 10px; }
+.refs-box ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
+.refs-box li a { color: #0f766e; font-weight: 700; text-decoration: none; border-bottom: 1px dashed rgba(15,118,110,.4); }
+.refs-box li a:hover { color: var(--terracotta); }
+
+/* FOOTER */
+footer { background: var(--dark); color: #a8a29e; padding: 44px 20px; font-size: 13.5px; }
+.foot-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 30px; }
+@media (max-width: 720px) { .foot-inner { grid-template-columns: 1fr; } }
+footer h4 { color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 12px; }
+footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+footer a { text-decoration: none; color: #d6d3d1; }
+footer a:hover { color: var(--amber); }
+
+/* DEEP BLOG ARTICLE LAYOUT */
+.article-wrap { max-width: 860px; margin: 30px auto 64px; padding: 0 20px; }
+.breadcrumb { font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+.breadcrumb a { text-decoration: none; color: var(--green); }
+.article-paper { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 38px 44px; box-shadow: 0 8px 30px rgba(0,0,0,.04); }
+@media (max-width: 640px) { .article-paper { padding: 22px 18px; } }
+.art-kicker { color: var(--terracotta); font-size: 12px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px; }
+.article-paper h1 { font-family: Georgia, serif; font-size: 40px; line-height: 1.13; margin-bottom: 14px; letter-spacing: -0.02em; }
+.art-lead { font-size: 19px; color: var(--muted); line-height: 1.5; margin-bottom: 20px; }
+.byline { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 12px 0; margin-bottom: 24px; font-size: 12.5px; color: var(--muted); }
+.share-row { display: flex; gap: 8px; }
+.share-btn { background: #f4f2eb; border: 1px solid var(--border); padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; text-decoration: none; color: #111; }
+.share-btn:hover { background: #111; color: var(--amber); }
+.art-hero { width: 100%; max-height: 490px; object-fit: cover; object-position: center 15%; border-radius: 10px; margin-bottom: 26px; }
+.tldr-box { background: #faf8f2; border-left: 4px solid var(--gold); padding: 18px 22px; border-radius: 0 8px 8px 0; margin-bottom: 26px; }
+.tldr-box strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--terracotta); margin-bottom: 6px; }
+.art-content h2 { font-family: Georgia, serif; font-size: 26px; line-height: 1.24; margin: 30px 0 12px; color: #111; }
+.art-content p { font-size: 17.5px; line-height: 1.78; margin-bottom: 18px; color: #1f2937; }
+.pull-quote { font-family: Georgia, serif; font-style: italic; font-size: 24px; line-height: 1.38; color: #111; border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold); padding: 20px 10px; margin: 28px 0; text-align: center; }
+.insight-box { background: #0e0c0a; color: #faf5ef; border-radius: 10px; padding: 22px 24px; margin: 28px 0; border: 1px solid rgba(197,143,54,.4); }
+.insight-box h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--amber); margin-bottom: 10px; }
+.insight-box ul { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 14.5px; color: #e5e7eb; }
+.related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+@media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+
+/* COMPREHENSIVE MOBILE UX/UI POLISH (<= 768px) */
+@media (max-width: 768px) {
+  .ticker { padding: 7px 14px; font-size: 11px; }
+  .ticker-inner { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; gap: 14px; }
+  .ticker-inner::-webkit-scrollbar { display: none; }
+  .wrap { margin: 16px auto 40px; padding: 0 14px; }
+  .hero-grid { gap: 14px; margin-bottom: 20px; }
+  .hero-main { min-height: 360px; border-radius: 14px; }
+  .hero-txt { padding: 20px 18px; }
+  .hero-badge { font-size: 10px; margin-bottom: 8px; }
+  .hero-txt h1 { font-size: 25px; line-height: 1.15; margin-bottom: 8px; }
+  .hero-txt p { font-size: 13.5px; line-height: 1.45; }
+  .hero-side { gap: 10px; }
+  .side-card { grid-template-columns: 82px 1fr; gap: 12px; padding: 10px; border-radius: 12px; }
+  .side-card img { width: 82px; height: 82px; border-radius: 8px; }
+  .side-card h3 { font-size: 14.5px; line-height: 1.25; }
+
+  .mission-split { padding: 20px 16px; gap: 16px; border-radius: 14px; margin-bottom: 22px; }
+  .mission-split h2 { font-size: 21px; }
+  .mission-split p { font-size: 13.5px; margin-bottom: 12px; }
+  .editorial-pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .editorial-pills::-webkit-scrollbar { display: none; }
+  .editorial-pills a { flex-shrink: 0; padding: 9px 13px; }
+  .spotify-embed { height: 152px !important; }
+
+  .embed-hub { padding: 18px 14px; border-radius: 14px; margin: 0 0 24px !important; }
+  .embed-head h2 { font-size: 21px; line-height: 1.2; }
+  .direct-cards { grid-template-columns: 1fr; gap: 9px; margin-bottom: 14px !important; }
+  .dcard { padding: 13px 15px; border-radius: 12px; }
+  .embed-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .etab { padding: 11px 10px; font-size: 12px; text-align: center; border-radius: 10px; min-height: 44px; }
+  .embed-frame { height: 500px; border-radius: 10px; }
+
+  .sec-banner { font-size: 11.5px; letter-spacing: .1em; padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; }
+  .filter-strip {
+    flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start;
+    padding: 2px 2px 8px; margin: 0 -14px 12px; padding-left: 14px; padding-right: 14px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity;
+  }
+  .filter-strip::-webkit-scrollbar { display: none; }
+  .cat-btn { flex-shrink: 0; padding: 9px 15px; font-size: 12px; min-height: 38px; scroll-snap-align: start; }
+  .feed-status-bar { font-size: 11.5px; margin-bottom: 12px; }
+  .mag-grid { gap: 14px; }
+  .art-card { border-radius: 12px; }
+  .art-thumb { aspect-ratio: 16/10; }
+  .art-body { padding: 14px; }
+  .art-body h2 { font-size: 17px; }
+  .art-body p { font-size: 13px; margin-bottom: 10px; }
+  .load-more-btn { width: 100%; padding: 14px 20px; font-size: 13.5px; min-height: 48px; }
+
+  .news-bar { padding: 28px 14px; margin-top: 28px; }
+  .news-inner h3 { font-size: 18px; }
+  .news-inner p { font-size: 13.5px; }
+
+  .article-wrap { margin: 14px auto 40px; padding: 0 12px; }
+  .article-paper { padding: 20px 16px; border-radius: 14px; }
+  .article-paper h1 { font-size: 26px; line-height: 1.18; }
+  .art-lead { font-size: 16px; }
+  .art-hero { max-height: 250px; margin-bottom: 18px; }
+  .art-content h2 { font-size: 21px; margin: 22px 0 10px; }
+  .art-content p { font-size: 16px; line-height: 1.7; }
+  .pull-quote { font-size: 19px; padding: 14px 6px; margin: 20px 0; }
+  .share-btn { padding: 8px 14px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+  
+  <div class="read-progress" id="read-progress"></div>
+  <div id="top"></div>
+  <header class="top-strip">
+    <div class="top-inner">
+      <a class="logo-link" href="index.html">
+        <img src="assets/logo_ahm.png" alt="AfroHouseMundo Logo" />
+        <div class="logo-word">AfroHouse<span>Mundo</span></div>
+      </a>
+      <div class="search-box">
+        <input type="search" id="site-search" placeholder="Buscar no feed (artistas, dados...)" />
+      </div>
+      <nav class="inpage-nav" aria-label="Navegação da página">
+        <a href="index.html#feed">📰 Feed</a>
+        <a href="index.html#playlist">🎧 Playlist</a>
+        <a href="index.html#envios">📝 Envios &amp; Contato</a>
+        <a class="gold" href="index.html#newsletter">✉️ Newsletter</a>
+      </nav>
+      <div class="mob-actions">
+        <button class="mob-icon-btn" type="button" aria-label="Buscar" onclick="toggleMobSearch()">🔍</button>
+        <a class="mob-cta" href="index.html#envios">📝 Enviar</a>
+      </div>
+    </div>
+    <div class="mob-search-drawer" id="mob-search-drawer">
+      <input type="search" id="mob-site-search" placeholder="Buscar artistas, matérias, dados..." />
+    </div>
+  </header>
+  <div class="cnn-ticker" aria-label="Últimas notícias ao vivo">
+    <div class="cnn-badge"><span class="live-dot"></span>AO VIVO</div>
+    <div class="cnn-track-wrap">
+      <div class="cnn-track"><a class="cnn-item" href="/#feed"><span class="cnn-src">DADOS IMS 2026</span> Mercado Eletrônico Global atinge US$ 15,1 Bilhões</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#feed"><span class="cnn-src">SPLICE 2026</span> Samples de Afro House disparam +778% em todo o mundo</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#feed"><span class="cnn-src">CENA GLOBAL</span> Alemanha assume #1 mundial em streaming de Afro House</a><span class="cnn-sep">•</span><a class="cnn-item" href="/partners.html"><span class="cnn-src">SPOTLIGHT</span> Anuncie seu lançamento, evento ou marca no AfroHouseMundo</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#radar" onclick="if(window.openRadarByIdx){event.preventDefault();openRadarByIdx(0);}"><span class="cnn-src">We Rave You</span> Black Coffee plays private set at Ye and Bianca Censori’s anniversary</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#radar" onclick="if(window.openRadarByIdx){event.preventDefault();openRadarByIdx(1);}"><span class="cnn-src">Complex</span> Black Coffee To Headline ‘THIS IS ME’ In Lagos This December</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#radar" onclick="if(window.openRadarByIdx){event.preventDefault();openRadarByIdx(2);}"><span class="cnn-src">Beatportal</span> Blanka Mazimela Returns to Get Physical Music with Mamela EP</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#radar" onclick="if(window.openRadarByIdx){event.preventDefault();openRadarByIdx(3);}"><span class="cnn-src">Music In Africa</span> SA: Bucie to release new Afro-house single on 19 November</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#radar" onclick="if(window.openRadarByIdx){event.preventDefault();openRadarByIdx(4);}"><span class="cnn-src">Beatportal</span> Kitty Amor on Keeping Afro House Rooted as It Goes Global [Q&amp;A]</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#radar" onclick="if(window.openRadarByIdx){event.preventDefault();openRadarByIdx(5);}"><span class="cnn-src">Music In Africa</span> SA: Zakes Bantwini collaborates with Sunglass Hut on exclusive three-track vinyl release</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#radar" onclick="if(window.openRadarByIdx){event.preventDefault();openRadarByIdx(6);}"><span class="cnn-src">OkayAfrica</span> Songs from African Artists You Must Hear This Week</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#radar" onclick="if(window.openRadarByIdx){event.preventDefault();openRadarByIdx(7);}"><span class="cnn-src">How Music Charts</span> How Is Germany Becoming A New Hub For Afro House Music</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#radar" onclick="if(window.openRadarByIdx){event.preventDefault();openRadarByIdx(8);}"><span class="cnn-src">Time Out Worldwide</span> Black Coffee @ Buda Castle | Music in Budapest</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#radar" onclick="if(window.openRadarByIdx){event.preventDefault();openRadarByIdx(9);}"><span class="cnn-src">Capital FM Africa</span> Get Yourself A Black Coffee And Twende Open Air</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#feed"><span class="cnn-src">DADOS IMS 2026</span> Mercado Eletrônico Global atinge US$ 15,1 Bilhões</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#feed"><span class="cnn-src">SPLICE 2026</span> Samples de Afro House disparam +778% em todo o mundo</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#feed"><span class="cnn-src">CENA GLOBAL</span> Alemanha assume #1 mundial em streaming de Afro House</a><span class="cnn-sep">•</span><a class="cnn-item" href="/partners.html"><span class="cnn-src">SPOTLIGHT</span> Anuncie seu lançamento, evento ou marca no AfroHouseMundo</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#radar" onclick="if(window.openRadarByIdx){event.preventDefault();openRadarByIdx(0);}"><span class="cnn-src">We Rave You</span> Black Coffee plays private set at Ye and Bianca Censori’s anniversary</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#radar" onclick="if(window.openRadarByIdx){event.preventDefault();openRadarByIdx(1);}"><span class="cnn-src">Complex</span> Black Coffee To Headline ‘THIS IS ME’ In Lagos This December</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#radar" onclick="if(window.openRadarByIdx){event.preventDefault();openRadarByIdx(2);}"><span class="cnn-src">Beatportal</span> Blanka Mazimela Returns to Get Physical Music with Mamela EP</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#radar" onclick="if(window.openRadarByIdx){event.preventDefault();openRadarByIdx(3);}"><span class="cnn-src">Music In Africa</span> SA: Bucie to release new Afro-house single on 19 November</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#radar" onclick="if(window.openRadarByIdx){event.preventDefault();openRadarByIdx(4);}"><span class="cnn-src">Beatportal</span> Kitty Amor on Keeping Afro House Rooted as It Goes Global [Q&amp;A]</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#radar" onclick="if(window.openRadarByIdx){event.preventDefault();openRadarByIdx(5);}"><span class="cnn-src">Music In Africa</span> SA: Zakes Bantwini collaborates with Sunglass Hut on exclusive three-track vinyl release</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#radar" onclick="if(window.openRadarByIdx){event.preventDefault();openRadarByIdx(6);}"><span class="cnn-src">OkayAfrica</span> Songs from African Artists You Must Hear This Week</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#radar" onclick="if(window.openRadarByIdx){event.preventDefault();openRadarByIdx(7);}"><span class="cnn-src">How Music Charts</span> How Is Germany Becoming A New Hub For Afro House Music</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#radar" onclick="if(window.openRadarByIdx){event.preventDefault();openRadarByIdx(8);}"><span class="cnn-src">Time Out Worldwide</span> Black Coffee @ Buda Castle | Music in Budapest</a><span class="cnn-sep">•</span><a class="cnn-item" href="/#radar" onclick="if(window.openRadarByIdx){event.preventDefault();openRadarByIdx(9);}"><span class="cnn-src">Capital FM Africa</span> Get Yourself A Black Coffee And Twende Open Air</a><span class="cnn-sep">•</span></div>
+    </div>
+  </div>
+  <main class="article-wrap">
+    <article class="article-paper">
+      <div class="art-kicker">INSTITUCIONAL • AFROHOUSEMUNDO</div>
+      <h1>Setup & Ferramentas para DJs e Produtores de Afro House</h1>
+      <p class="art-lead">Seleção curada de samples, plugins, distribuição musical, equipamentos de DJ/estúdio e agenda de eventos recomendados pelo AfroHouseMundo.</p>
+      <div class="art-content">
+            <div class="eco-grid" style="margin-top:10px;"><div class="eco-card">
+          <div>
+            <span class="eco-cat">🥁 SAMPLES &amp; PLUGINS</span>
+            <h3>Splice — Afro House &amp; 3-Step Samples</h3>
+            <p>A maior biblioteca de percussões africanas, log drums, vocais e loops de Afro House (+778% de crescimento em 2026).</p>
+          </div>
+          <a class="eco-cta" href="https://splice.com/sounds/genres/afro-house" target="_blank" rel="noopener sponsored">Explorar Splice ↗</a>
+        </div><div class="eco-card">
+          <div>
+            <span class="eco-cat">🚀 DISTRIBUIÇÃO MUSICAL</span>
+            <h3>DistroKid — Lance no Spotify &amp; Beatport</h3>
+            <p>Coloque suas tracks de Afro House no Spotify, Apple Music, TikTok e Beatport mantendo 100% dos seus royalties.</p>
+          </div>
+          <a class="eco-cta" href="https://distrokid.com/" target="_blank" rel="noopener sponsored">Testar com Desconto ↗</a>
+        </div><div class="eco-card">
+          <div>
+            <span class="eco-cat">🎛️ SAMPLES &amp; PLUGINS</span>
+            <h3>Plugin Boutique — Synths &amp; Efeitos</h3>
+            <p>Plugins de bateria orgânica, reverbs atmosféricos e sintetizadores usados por produtores de Berlim a Joanesburgo.</p>
+          </div>
+          <a class="eco-cta" href="https://www.pluginboutique.com/" target="_blank" rel="noopener sponsored">Ver Ofertas ↗</a>
+        </div><div class="eco-card">
+          <div>
+            <span class="eco-cat">💿 MÚSICA &amp; CHARTS</span>
+            <h3>Beatport — Afro House Top 100 (WAV/AIFF)</h3>
+            <p>Compre faixas em alta qualidade para tocar em CDJs e acompanhe o chart oficial de Afro House.</p>
+          </div>
+          <a class="eco-cta" href="https://www.beatport.com/genre/afro-house/89" target="_blank" rel="noopener sponsored">Abrir Beatport ↗</a>
+        </div><div class="eco-card">
+          <div>
+            <span class="eco-cat">🎧 EQUIPAMENTOS DJ &amp; ESTÚDIO</span>
+            <h3>Kit DJ &amp; Estúdio Afro House (Amazon BR)</h3>
+            <p>Controladoras AlphaTheta/Pioneer DDJ-FLX4, fones Sennheiser HD 25 / AIAIAI TMA-2 e monitores de referência.</p>
+          </div>
+          <a class="eco-cta" href="https://www.amazon.com.br/s?k=controladora+dj+pioneer+ddj+flx4" target="_blank" rel="noopener sponsored">Ver Setup na Amazon ↗</a>
+        </div><div class="eco-card">
+          <div>
+            <span class="eco-cat">🎟️ INGRESSOS &amp; FESTIVAIS</span>
+            <h3>Festas &amp; Festivais Afro House (Agenda)</h3>
+            <p>Ingressos para eventos, sunset sessions e festivais de Afro House no Brasil e no mundo.</p>
+          </div>
+          <a class="eco-cta" href="https://quero-divulgar-meu-evento.zite.so/" target="_blank" rel="noopener sponsored">Divulgar ou Ver Eventos →</a>
+        </div></div>
+            <div class="conar-note" style="margin-top:20px;">Transparência (CONAR): alguns links acima são recomendações afiliadas — você não paga nada a mais e ajuda a financiar o jornalismo independente do AfroHouseMundo.</div>
+            </div>
+    </article>
+  </main>
+  
+  <section class="news-bar" id="newsletter">
+    <div class="news-inner">
+      <div>
+        <span class="news-tier-pill">🧠 AFROHOUSEMUNDO INTELLIGENCE • ASSINATURA PRO &amp; FREEMIUM</span>
+        <h3>Muito além de resumo: Inteligência, Dados &amp; Biblioteca do Afro House</h3>
+        <p>Feita para DJs, produtores, managers, selos e fãs que querem estar meses à frente da cena — com fontes primárias, relatórios traduzidos e curadoria aprofundada toda semana.</p>
+        <div class="news-features">
+          <div class="nf-item"><strong>📊 Dados &amp; Charts Comentados</strong><span>Leitura real de IMS, Splice, Chartmetric, Beatport e Traxsource com fontes.</span></div>
+          <div class="nf-item"><strong>📚 Biblioteca de Referências</strong><span>Links curados de entrevistas, dossiês, relatórios, gravadoras e sets-chave.</span></div>
+          <div class="nf-item"><strong>🎧 Radar de IDs &amp; Lançamentos</strong><span>As faixas que estão virando pista antes de explodir no mainstream.</span></div>
+          <div class="nf-item"><strong>💼 Negócios &amp; Oportunidades</strong><span>Festivais, turnês, estratégias de lançamento e acesso VIP para assinantes.</span></div>
+        </div>
+      </div>
+      <div class="news-preview-card">
+        <div class="npc-head">
+          <span>📬 POR DENTRO DA EDIÇÃO SEMANAL</span>
+          <span class="pro">FREE + PRO</span>
+        </div>
+        <ul class="npc-list">
+          <li>🔹 <strong>Dossiê Principal:</strong> análise profunda com dados verificados e links das fontes</li>
+          <li>🔹 <strong>Top 10 Pistas &amp; Charts:</strong> curadoria Beatport + Traxsource + Spotify</li>
+          <li>🔹 <strong>Biblioteca PRO:</strong> pasta viva de referências, estudos e contatos da indústria</li>
+          <li>🔹 <strong>Radar Global traduzido:</strong> o essencial da semana sem perder horas pesquisando</li>
+        </ul>
+        <div class="beehiiv-wrap">
+          <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="4443a35b-ef47-403b-933b-5116dd8dbc77"></script>
+        </div>
+        <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:11.5px;color:#a8a29e;">
+          <span>Comece no plano gratuito e faça upgrade para o PRO quando quiser.</span>
+          <a href="https://afrohousemundo.beehiiv.com/subscribe" target="_blank" style="color:#fbbf24;font-weight:800;text-decoration:none;">Ver edições no Beehiiv ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="foot-inner">
+      <div>
+        <img src="assets/logo_white.png" style="height:52px; margin-bottom:12px;" alt="AfroHouseMundo" />
+        <p>AfroHouseMundo é uma plataforma independente de mídia e inteligência dedicada à música, cultura e negócios do Afro House e da música eletrônica africana no Brasil e no mundo.</p>
+      </div>
+      <div>
+        <h4>Editorial</h4>
+        <ul>
+          <li><a href="index.html">Todas as Matérias</a></li>
+          <li><a href="https://open.spotify.com/playlist/4KtSXxHf8Vhma3XwNJyQXT" target="_blank">Playlist Spotify Essencial ↗</a></li>
+          <li><a href="https://kit-de-lancamento.fillout.com/t/8NHz7W7Xjqus" target="_blank">Enviar Lançamento (Grátis) ↗</a></li>
+          <li><a href="https://quero-divulgar-meu-evento.zite.so/" target="_blank">Divulgar Evento ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Institucional &amp; Ecossistema</h4>
+        <ul>
+          <li><a href="setup.html">🎛️ Setup &amp; Ferramentas DJ/Produtor</a></li>
+          <li><a href="biblioteca.html">📚 Biblioteca PRO &amp; Produtos Digitais</a></li>
+          <li><a href="partners.html">✨ Anuncie / Spotlight &amp; Media Kit</a></li>
+          <li><a href="links.html">🔗 Hub de Links Oficiais</a></li>
+          <li><a href="sobre.html">Sobre Nós</a></li>
+          <li><a href="contato.html">Contato &amp; Envios</a></li>
+          <li><a href="privacidade.html">Política de Privacidade</a></li>
+        </ul>
+      </div>
+    </div>
+    <div style="max-width:1200px; margin:24px auto 0; padding-top:16px; border-top:1px solid #262320; font-size:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+      <span>© 2026 AfroHouseMundo • afrohousemundo.com.br</span>
+      <span>Editorial Independente • Conteúdo comercial sempre identificado como Partner/Publi.</span>
+    </div>
+  </footer>
+  
+  <div class="share-modal-bg" id="share-modal" onclick="if(event.target===this)closeShareModal()">
+    <div class="share-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <h4>📲 Compartilhar</h4>
+        <button onclick="closeShareModal()" style="background:none;border:none;font-size:20px;cursor:pointer;color:#57534e;">✕</button>
+      </div>
+      <p id="share-modal-title"></p>
+      <div class="share-grid">
+        <a id="sm-wa" class="share-net sn-wa" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a id="sm-x" class="share-net sn-x" target="_blank" rel="noopener">𝕏 Postar</a>
+        <a id="sm-tg" class="share-net sn-tg" target="_blank" rel="noopener">✈️ Telegram</a>
+        <button id="sm-cp" class="share-net sn-cp" type="button">🔗 Copiar Link</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast-msg" id="toast-msg"></div>
+  <nav class="mobile-dock" aria-label="Menu inferior mobile">
+    <a href="index.html#top"><span class="ic">🏠</span>Início</a>
+    <a href="index.html#feed"><span class="ic">📰</span>Feed</a>
+    <a href="index.html#playlist"><span class="ic">🎧</span>Playlist</a>
+    <a href="index.html#envios"><span class="ic">📝</span>Envios</a>
+    <a class="dock-hl" href="index.html#newsletter"><span class="ic">✉️</span>News</a>
+  </nav>
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast-msg');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+    function toggleMobSearch() {
+      const d = document.getElementById('mob-search-drawer');
+      if (!d) return;
+      d.classList.toggle('open');
+      if (d.classList.contains('open')) {
+        const inp = document.getElementById('mob-site-search');
+        if (inp) inp.focus();
+      }
+    }
+    function shareItem(title, url) {
+      const fullUrl = url.startsWith('http') ? url : (window.location.origin + '/' + url.replace(/^\.\.\//, '').replace(/^\//, ''));
+      if (navigator.share) {
+        navigator.share({ title: title + ' | AfroHouseMundo', text: title, url: fullUrl }).catch(() => {});
+        return;
+      }
+      const m = document.getElementById('share-modal');
+      document.getElementById('share-modal-title').textContent = title;
+      const encT = encodeURIComponent(title + ' — AfroHouseMundo');
+      const encU = encodeURIComponent(fullUrl);
+      document.getElementById('sm-wa').href = 'https://api.whatsapp.com/send?text=' + encT + '%20' + encU;
+      document.getElementById('sm-x').href = 'https://twitter.com/intent/tweet?text=' + encT + '&url=' + encU;
+      document.getElementById('sm-tg').href = 'https://t.me/share/url?url=' + encU + '&text=' + encT;
+      document.getElementById('sm-cp').onclick = () => copyLink(fullUrl);
+      m.classList.add('open');
+    }
+    function closeShareModal() {
+      const m = document.getElementById('share-modal');
+      if (m) m.classList.remove('open');
+    }
+    function copyLink(url) {
+      const fullUrl = url || window.location.href;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(fullUrl).then(() => { closeShareModal(); showToast('✅ Link copiado! Cole onde quiser.'); });
+      } else {
+        closeShareModal(); showToast('🔗 ' + fullUrl);
+      }
+    }
+    // Reading progress bar on scroll
+    window.addEventListener('scroll', () => {
+      const bar = document.getElementById('read-progress');
+      if (!bar) return;
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
+    }, { passive: true });
+  </script>
+</body>
+</html>
